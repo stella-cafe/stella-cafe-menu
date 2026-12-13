@@ -787,7 +787,13 @@ button,input{font-family:inherit;color:inherit}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js"></script>
+<script>
+/* اگر CDN اصلی در بعضی شبکه‌ها در دسترس نبود، از CDN جایگزین استفاده کن. */
+if (!window.supabase) {
+  document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>');
+}
+</script>
+<script src="./config.js?v=20261213-2"></script>
 
 <script>
 /* اتصال به Supabase */
@@ -796,16 +802,18 @@ const CONFIG =
   window.STELLA_CONFIG ||
   (typeof STELLA_CONFIG !== 'undefined' ? STELLA_CONFIG : null);
 
-if (
-  !window.supabase ||
-  !CONFIG ||
-  !CONFIG.SUPABASE_URL ||
-  !CONFIG.SUPABASE_PUBLISHABLE_KEY
-) {
+if (!window.supabase) {
   document.getElementById('menuContent').textContent =
-    'تنظیمات اتصال به سرور کامل نیست. فایل config.js را بررسی کنید.';
+    'کتابخانه اتصال منو بارگذاری نشد. لطفاً اینترنت یا محدودیت دسترسی به CDN را بررسی کنید و دوباره تلاش کنید.';
 
-  throw new Error('Supabase configuration is missing.');
+  throw new Error('Supabase JavaScript library failed to load from both CDNs.');
+}
+
+if (!CONFIG || !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_PUBLISHABLE_KEY) {
+  document.getElementById('menuContent').textContent =
+    'فایل config.js بارگذاری نشد یا تنظیمات آن ناقص است. لطفاً صفحه را تازه‌سازی کنید.';
+
+  throw new Error('Stella config.js is missing or incomplete.');
 }
 
 const stellaSupabase = window.supabase.createClient(
