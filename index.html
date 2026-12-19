@@ -458,6 +458,11 @@ body.dark .product{background:rgba(18,31,28,.76)}
   color:var(--accent);
   font-weight:700;
 }
+.menu-screenshot-btn{position:fixed;z-index:9990;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:linear-gradient(135deg,rgba(49,91,75,.96),rgba(83,126,106,.96));color:#fff;box-shadow:0 8px 26px rgba(24,52,40,.28);font-size:12px;font-weight:700;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-tap-highlight-color:transparent}
+.menu-screenshot-btn svg{width:19px;height:19px;flex:none}
+.menu-screenshot-btn:active{transform:scale(.96)}
+.menu-screenshot-btn:disabled{opacity:.72;cursor:wait}
+@media(max-width:420px){.menu-screenshot-btn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:10px 13px;font-size:11px}}
 .stella-fireplace{
   position:relative;width:min(160px,44vw);height:158px;margin:20px auto 4px;
   animation:fireplaceAura 5.5s ease-in-out infinite;
@@ -571,10 +576,8 @@ body.dark .product{background:rgba(18,31,28,.76)}
 .celebration-message strong{position:relative;display:inline-block;max-width:100%;font-size:clamp(29px,8.2vw,68px);font-weight:900;line-height:1.5;white-space:nowrap;text-shadow:0 3px 0 #74422f,0 6px 22px rgba(0,0,0,.55);letter-spacing:-1.2px;padding-top:12px}
 .typing-title::after{content:"";display:inline-block;width:3px;height:.82em;margin-left:5px;vertical-align:-.05em;background:#ffe5a7;box-shadow:0 0 10px #ffe5a7;animation:typingCursor .65s steps(1) infinite}
 @keyframes typingCursor{50%{opacity:0}}
-.santa-hat-icon{position:absolute;z-index:4;right:50%;top:-22px;width:43px;height:34px;transform:translateX(50%) rotate(18deg);filter:drop-shadow(0 3px 4px #0006)}
-.santa-hat-icon::before{content:"";position:absolute;left:5px;top:1px;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:27px solid #c92f3d;transform:rotate(13deg)}
-.santa-hat-icon::after{content:"";position:absolute;left:2px;bottom:0;width:35px;height:8px;border-radius:8px;background:linear-gradient(#fff,#e8e4dc);box-shadow:0 1px 3px #0005}
-.santa-hat-icon i{position:absolute;right:0;top:-2px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff}
+.santa-hat-icon{position:absolute;z-index:4;left:50%;top:-39px;width:66px;height:53px;display:block;transform:translateX(-50%) rotate(9deg);filter:drop-shadow(0 4px 5px rgba(0,0,0,.38));pointer-events:none}
+.santa-hat-icon svg{display:block;width:100%;height:100%;overflow:visible}
 .celebration-message>span:last-child{font-size:clamp(12px,3vw,16px);color:#fff1dc}
 .celebration-kicker{font-size:9px;letter-spacing:3px;color:#f5d9a8;font-weight:700}
 .celebration-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -924,10 +927,12 @@ body.site-exploding{overflow:hidden}
   <p class="fireplace-credit" dir="ltr">Designed by hoseinnj</p>
 </footer>
 
+<button class="menu-screenshot-btn" id="menuScreenshotBtn" type="button" aria-label="گرفتن اسکرین‌شات از منوی کافه استلا" data-html2canvas-ignore="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span>ذخیره تصویر منو</span></button>
+
 <!-- جشن تعاملی کریسمس -->
 <div class="christmas-celebration" id="christmasCelebration" aria-hidden="true">
   <div class="celebration-glow"></div>
-  <div class="celebration-message"><span class="celebration-kicker">A LITTLE MAGIC FROM STELLA</span><strong class="typing-title"><span class="santa-hat-icon" aria-hidden="true"><i></i></span><span id="christmasTypingText"></span></strong><span>امیدواریم دلت همیشه پر از شادی باشه ✨</span></div>
+  <div class="celebration-message"><span class="celebration-kicker">A LITTLE MAGIC FROM STELLA</span><strong class="typing-title"><span class="santa-hat-icon" aria-hidden="true"><svg viewBox="0 0 88 72" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6b68"/><stop offset=".48" stop-color="#d72f3e"/><stop offset="1" stop-color="#8f1729"/></linearGradient><linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f6f1e8"/><stop offset="1" stop-color="#c9c4bd"/></linearGradient></defs><path d="M12 52C20 29 38 12 65 7c-5 13-3 27 9 42-19 9-42 12-62 3Z" fill="url(#hatRed)" stroke="#8f1729" stroke-width="1.5"/><path d="M17 48c17 7 37 6 55-1l7 11c-21 11-48 12-69 1Z" fill="url(#hatFur)" stroke="#d7d1c9" stroke-width="1.5"/><path d="M23 45c10-13 22-23 36-30" fill="none" stroke="#ffaaa0" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="67" cy="8" r="8" fill="url(#hatFur)" stroke="#d7d1c9" stroke-width="1.2"/><circle cx="65" cy="5" r="2" fill="#fff" opacity=".9"/></svg></span><span id="christmasTypingText"></span></strong><span>امیدواریم دلت همیشه پر از شادی باشه ✨</span></div>
   <div class="celebration-particles" id="celebrationParticles"></div>
 </div>
 
@@ -1866,16 +1871,8 @@ setupChristmasSeason();
     makeParticles();
     const typingNode=document.getElementById('christmasTypingText');
     if(typingTimer){window.clearInterval(typingTimer);typingTimer=null;}
-    /* متن از همان لحظه کلیک حاضر است؛ تایپ تدریجی فقط جلوه تکمیلی است. */
-    if(typingNode){
-      typingNode.textContent=greeting;
-      let letter=0;
-      typingTimer=window.setInterval(()=>{
-        letter++;
-        if(letter>=greeting.length){window.clearInterval(typingTimer);typingTimer=null;return;}
-        typingNode.textContent=greeting.slice(0,letter);
-      },70);
-    }
+    /* متن کامل و خوانا نمایش داده می‌شود تا در موبایل ناقص نماند. */
+    if(typingNode)typingNode.textContent=greeting;
     document.body.classList.add('site-exploding');
     celebration.classList.add('active');
     celebration.setAttribute('aria-hidden','false');
