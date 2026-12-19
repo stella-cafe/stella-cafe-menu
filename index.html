@@ -22,8 +22,8 @@
   --glass-hover:rgba(255,255,255,.82);
   --border:rgba(255,255,255,.88);
   --text:#30443e;
-  --muted:#7d918b;
-  --accent:#6f9185;
+  --muted:#5e746b;
+  --accent:#52796a;
   --accent2:#b7cbc4;
   --warm:#b96f68;
   --shadow:0 14px 38px rgba(65,91,83,.10);
@@ -104,6 +104,16 @@ button,input{font-family:inherit;color:inherit}
 .header,.main,.footer{position:relative;z-index:3}
 .header{overflow:hidden}
 body.dark #snowCanvas{opacity:.82}
+body:not(.dark) #snowCanvas{opacity:.92}
+
+body:not(.dark) .product{
+  background:rgba(255,255,255,.86);
+  border-color:rgba(72,105,92,.22);
+}
+body:not(.dark) .product p,
+body:not(.dark) .old-price{color:#5d7169}
+body:not(.dark) .product-price{color:#426d5a}
+body.dark .product{background:rgba(18,31,28,.76)}
 
 .header::after{
   content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
@@ -347,7 +357,7 @@ body.dark #snowCanvas{opacity:.82}
   flex-direction:column;
   border:1px solid var(--border);
   border-radius:29px;
-  background:rgba(18,31,28,.76);
+  background:var(--glass);
   backdrop-filter:blur(28px) saturate(135%);
   -webkit-backdrop-filter:blur(28px) saturate(135%);
   box-shadow:var(--shadow);
@@ -942,9 +952,9 @@ const stellaSupabase = window.supabase.createClient(
     ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rotation);
     ctx.lineCap='round';ctx.lineJoin='round';
     const lightMode=!document.body.classList.contains('dark');
-    ctx.strokeStyle=lightMode?'rgba(91,119,135,'+Math.min(.9,f.alpha+.28)+')':'rgba(245,251,255,'+f.alpha+')';
-    ctx.fillStyle=lightMode?'rgba(103,132,148,'+Math.min(.95,f.alpha+.3)+')':'rgba(250,253,255,'+Math.min(1,f.alpha+.13)+')';
-    ctx.lineWidth=Math.max(.65,f.r*(lightMode?.24:.18));ctx.shadowColor=lightMode?'rgba(78,111,130,.48)':'rgba(208,233,255,.72)';ctx.shadowBlur=f.depth<.48?1:2.8;
+    ctx.strokeStyle=lightMode?'rgba(56,82,99,'+Math.min(.96,f.alpha+.35)+')':'rgba(245,251,255,'+f.alpha+')';
+    ctx.fillStyle=lightMode?'rgba(66,98,116,'+Math.min(.98,f.alpha+.38)+')':'rgba(250,253,255,'+Math.min(1,f.alpha+.13)+')';
+    ctx.lineWidth=Math.max(.65,f.r*(lightMode?.27:.18));ctx.shadowColor=lightMode?'rgba(50,78,94,.62)':'rgba(208,233,255,.72)';ctx.shadowBlur=f.depth<.48?1:2.8;
     if(f.type<.58){
       for(let i=0;i<6;i++){
         ctx.save();ctx.rotate(i*Math.PI/3);
@@ -974,7 +984,7 @@ const stellaSupabase = window.supabase.createClient(
       const margin=f.r*4+8;
       if(f.y>height+margin){f.y=-margin;f.x=Math.random()*width}
       if(f.x>width+12)f.x=-12;if(f.x< -12)f.x=width+12;
-      if(f.depth<.48){const lightMode=!document.body.classList.contains('dark');ctx.save();ctx.globalAlpha=lightMode?Math.min(.9,f.alpha+.25):f.alpha;ctx.fillStyle=lightMode?'#718b9b':'#f8fcff';ctx.shadowColor=lightMode?'rgba(80,111,128,.45)':'rgba(230,244,255,.65)';ctx.shadowBlur=2;ctx.beginPath();ctx.arc(f.x,f.y,f.r*.72,0,Math.PI*2);ctx.fill();ctx.restore()}
+      if(f.depth<.48){const lightMode=!document.body.classList.contains('dark');ctx.save();ctx.globalAlpha=lightMode?Math.min(.9,f.alpha+.25):f.alpha;ctx.fillStyle=lightMode?'#55778b':'#f8fcff';ctx.shadowColor=lightMode?'rgba(53,83,101,.62)':'rgba(230,244,255,.65)';ctx.shadowBlur=2;ctx.beginPath();ctx.arc(f.x,f.y,f.r*.72,0,Math.PI*2);ctx.fill();ctx.restore()}
       else drawCrystal(f);
     }
     frame=requestAnimationFrame(draw);
