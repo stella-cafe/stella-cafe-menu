@@ -460,7 +460,7 @@ body.dark .product{background:rgba(18,31,28,.76)}
 }
 .stella-fireplace{
   position:relative;width:min(260px,78vw);height:158px;margin:20px auto 4px;
-  animation:fireplaceAura 3.2s ease-in-out infinite;
+  animation:fireplaceAura 5.5s ease-in-out infinite;
   padding:15px 19px 0;border-radius:20px 20px 14px 14px;
   background:linear-gradient(145deg,#665044,#2c211d 55%,#171513);
   border:2px solid #8e6d54;box-shadow:inset 0 3px 8px rgba(255,230,200,.16),0 12px 32px rgba(0,0,0,.3);
@@ -476,14 +476,14 @@ body.dark .product{background:rgba(18,31,28,.76)}
   position:absolute;z-index:1;left:50%;bottom:-10px;width:160px;height:115px;
   transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(ellipse,rgba(255,166,45,.8),rgba(255,76,15,.28) 48%,transparent 72%);
-  filter:blur(9px);animation:fireGlow 2.2s ease-in-out infinite alternate;
+  filter:blur(9px);animation:fireGlow 4.8s ease-in-out infinite alternate;
 }
 .fireplace-flames{position:absolute;z-index:2;left:50%;bottom:16px;display:flex;align-items:flex-end;gap:0;transform:translateX(-50%);height:82px}
 .fireplace-flames i{
   display:block;width:24px;height:48px;margin:0 -2px;border-radius:60% 40% 55% 45%;
   transform-origin:50% 100%;
   background:linear-gradient(to top,#e52d08 0%,#ff7218 42%,#ffc044 76%,#fff0ae 94%,transparent 100%);
-  filter:drop-shadow(0 0 8px rgba(255,115,22,.95));animation:flameDance 1.05s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 8px rgba(255,115,22,.95));animation:flameDance 2.8s ease-in-out infinite alternate;
 }
 .fireplace-flames i:nth-child(2){height:72px;width:29px;animation-delay:-.65s}
 .fireplace-flames i:nth-child(3){height:58px;animation-delay:-.25s}
@@ -499,7 +499,25 @@ body.dark .product{background:rgba(18,31,28,.76)}
 .spark-one{left:36%;animation-delay:-.8s}.spark-two{left:65%;animation-delay:-1.6s}
 .spark-three{left:48%;bottom:35px;width:3px;height:3px;animation-delay:-.3s;animation-duration:2s}
 .spark-four{left:57%;bottom:48px;width:3px;height:3px;animation-delay:-1.2s;animation-duration:2.8s}
-.fireplace-credit{margin:12px 0 0;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:1.2px;text-shadow:0 1px 10px rgba(255,170,75,.22)}
+.fireplace-credit{margin:9px 0 0;color:var(--accent);font-size:8px;font-weight:600;letter-spacing:.8px;opacity:.82;text-shadow:0 1px 8px rgba(255,170,75,.16)}
+.christmas-scene{display:none;align-items:flex-end;justify-content:center;gap:clamp(5px,2vw,14px);width:min(360px,96vw);margin:18px auto 0;}
+.christmas-scene.is-visible{display:flex;animation:giftArrival .8s cubic-bezier(.2,.8,.2,1) both}
+.christmas-gifts{display:flex;align-items:flex-end;gap:5px;padding-bottom:7px}
+.christmas-gift{position:relative;width:38px;height:34px;border-radius:3px 3px 5px 5px;background:linear-gradient(135deg,#b92e36,#791d28);box-shadow:0 5px 12px rgba(0,0,0,.24),inset 2px 0 4px rgba(255,255,255,.14);}
+.christmas-gift::before{content:"";position:absolute;left:15px;top:0;width:7px;height:100%;background:#d9b36b;box-shadow:0 0 3px rgba(255,220,150,.25)}
+.christmas-gift::after{content:"";position:absolute;left:-2px;top:-6px;width:42px;height:8px;border-radius:3px;background:linear-gradient(#e9c987,#b98a48);}
+.christmas-gift.small{width:30px;height:26px;background:linear-gradient(135deg,#477d65,#244d3b)}
+.christmas-gift.small::before{left:11px;width:6px;background:#d8b46c}
+.christmas-gift.small::after{width:34px}
+.gift-bow{position:absolute;z-index:2;left:12px;top:-13px;width:15px;height:9px;border:3px solid #e8c77d;border-radius:80% 20% 80% 20%;transform:rotate(18deg)}
+.gift-bow::after{content:"";position:absolute;left:5px;top:-3px;width:13px;height:9px;border:3px solid #e8c77d;border-radius:20% 80% 20% 80%;transform:rotate(55deg)}
+.christmas-tree{position:relative;width:43px;height:75px;margin:0 1px 3px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.22))}
+.christmas-tree::before{content:"";position:absolute;left:1px;top:5px;width:0;height:0;border-left:21px solid transparent;border-right:21px solid transparent;border-bottom:67px solid #285b45;filter:drop-shadow(0 0 5px rgba(74,145,100,.22))}
+.christmas-tree::after{content:"✦";position:absolute;top:-9px;left:14px;color:#e8c77d;font-size:17px;text-shadow:0 0 8px #f4d98d}
+.tree-trunk{position:absolute;bottom:0;left:18px;width:8px;height:15px;background:#79513a;border-radius:2px}
+.tree-lights{position:absolute;z-index:1;left:8px;top:27px;color:#f5d47e;font-size:9px;letter-spacing:4px;line-height:15px;text-shadow:0 0 7px #ffd36d;animation:lightsTwinkle 2.8s ease-in-out infinite alternate}
+@keyframes giftArrival{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lightsTwinkle{from{opacity:.55}to{opacity:1}}
 .fireplace-mantel{position:absolute;z-index:5;left:-9px;right:-9px;top:7px;height:13px;border-radius:8px;background:linear-gradient(#c49a73,#674936 55%,#3a2920);box-shadow:0 4px 8px rgba(0,0,0,.35)}
 .fireplace-base{position:absolute;bottom:0;left:8px;right:8px;height:10px;border-radius:0 0 12px 12px;background:linear-gradient(#9b765b,#3a2921)}
 @keyframes fireplaceAura{
@@ -507,12 +525,11 @@ body.dark .product{background:rgba(18,31,28,.76)}
   50%{box-shadow:inset 0 3px 10px rgba(255,230,200,.22),0 10px 38px rgba(255,105,30,.3),0 12px 32px rgba(0,0,0,.3)}
 }
 @keyframes flameDance{
-  0%{transform:scale(.82,.88) rotate(-7deg);filter:brightness(.92) drop-shadow(0 0 6px #ff6b1b)}
-  35%{transform:scale(1.05,1.08) rotate(4deg)}
-  70%{transform:scale(.9,1.16) rotate(-3deg);filter:brightness(1.22) drop-shadow(0 0 12px #ffb13b)}
-  100%{transform:scale(1.08,.96) rotate(7deg)}
+  0%{transform:scale(.96,.98) rotate(-1.5deg);filter:brightness(.96) drop-shadow(0 0 5px rgba(255,107,27,.72))}
+  50%{transform:scale(1.02,1.04) rotate(1.5deg);filter:brightness(1.06) drop-shadow(0 0 7px rgba(255,157,49,.78))}
+  100%{transform:scale(.98,1.01) rotate(-.8deg)}
 }
-@keyframes fireGlow{0%{opacity:.65;transform:translateX(-50%) scale(.9)}50%{opacity:1;transform:translateX(-50%) scale(1.1)}100%{opacity:.78;transform:translateX(-50%) scale(.96)}}
+@keyframes fireGlow{0%{opacity:.72;transform:translateX(-50%) scale(.97)}50%{opacity:.84;transform:translateX(-50%) scale(1.02)}100%{opacity:.75;transform:translateX(-50%) scale(.99)}}
 @keyframes sparkRise{0%{opacity:0;transform:translateY(12px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-48px) translateX(8px) scale(.1)}}
 /* پنجره ثبت اطلاعات مشتری */
 
@@ -822,7 +839,10 @@ body.dark .product{background:rgba(18,31,28,.76)}
 <footer class="footer">
   <span>کافه استلا</span>
   <p>با عشق برای شما</p>
-  <div class="stella-fireplace" role="img" aria-label="شومینه زمستانی با هیزم و شعله‌های گرم">
+  <div class="christmas-scene" id="christmasScene" aria-label="تزئینات کریسمس کنار شومینه">
+    <div class="christmas-gifts" aria-hidden="true"><div class="christmas-gift"><span class="gift-bow"></span></div><div class="christmas-gift small"><span class="gift-bow"></span></div></div>
+    <div class="christmas-tree" aria-hidden="true"><span class="tree-trunk"></span><span class="tree-lights">• •<br>• • •</span></div>
+    <div class="stella-fireplace" role="img" aria-label="شومینه زمستانی با هیزم و شعله‌های گرم">
     <div class="fireplace-opening">
       <div class="fireplace-glow"></div>
       <div class="fireplace-flames"><i></i><i></i><i></i><i></i><i></i></div>
@@ -831,6 +851,9 @@ body.dark .product{background:rgba(18,31,28,.76)}
       <span class="fire-spark spark-three"></span><span class="fire-spark spark-four"></span>
     </div>
     <div class="fireplace-mantel"></div><div class="fireplace-base"></div>
+  </div>
+    </div>
+    <div class="christmas-gifts" aria-hidden="true"><div class="christmas-gift small"><span class="gift-bow"></span></div><div class="christmas-gift"><span class="gift-bow"></span></div></div>
   </div>
   <p class="fireplace-credit" dir="ltr">Designed by hoseinnj</p>
 </footer>
@@ -1715,6 +1738,17 @@ async function loadMenu() {
     );
   }
 }
+
+/* نمایش تزئینات کریسمس از ۱۹ دسامبر تا پایان ۱۹ ژانویه، هر سال */
+function setupChristmasSeason(){
+  const scene=document.getElementById('christmasScene');
+  if(!scene)return;
+  const now=new Date();
+  const monthDay=(now.getMonth()+1)*100+now.getDate();
+  const isChristmasSeason=monthDay>=1219 || monthDay<=119;
+  scene.classList.toggle('is-visible',isChristmasSeason);
+}
+setupChristmasSeason();
 
 /* شروع برنامه */
 
