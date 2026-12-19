@@ -134,9 +134,9 @@ body.dark #snowCanvas{opacity:.82}
   position:relative;display:inline-block;
   font-size:23px;margin:0;font-weight:800;letter-spacing:-.8px;
 }
-.santa-hat{position:absolute;z-index:50;width:32px;height:27px;left:0;top:0;overflow:visible;pointer-events:none;opacity:0;transform:translate(-50%,-86%) rotate(-13deg) scale(.72);transform-origin:75% 90%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.24));transition:left .62s cubic-bezier(.22,.8,.25,1),top .62s cubic-bezier(.22,.8,.25,1),opacity .2s,transform .62s cubic-bezier(.22,.8,.25,1)}
-.santa-hat.ready{opacity:1;transform:translate(-50%,-86%) rotate(-13deg) scale(1)}
-.santa-hat.bop{animation:hatBop .55s ease-out}
+.santa-hat{position:fixed;z-index:9999;width:48px;height:42px;left:0;top:0;overflow:visible;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,-88%) rotate(-13deg) scale(.82);transform-origin:72% 88%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));transition:left .68s cubic-bezier(.2,.82,.22,1),top .68s cubic-bezier(.2,.82,.22,1),opacity .2s,transform .68s cubic-bezier(.2,.82,.22,1)}
+.santa-hat.ready{opacity:1;visibility:visible;transform:translate(-50%,-88%) rotate(-13deg) scale(1)}
+.santa-hat.bop{animation:hatBop .58s ease-out}
 @keyframes hatBop{0%{rotate:-13deg;translate:0 -4px}45%{rotate:5deg;translate:0 2px}100%{rotate:-13deg;translate:0 0}}
 
 .brand p{
@@ -662,7 +662,6 @@ body.dark #snowCanvas{opacity:.82}
 
 @media(max-width:600px){
   .brand h1{font-size:17px}
-  .santa-hat{width:28px;height:24px;top:-19px;right:-4px}
   .header{
     padding:14px 15px;
     border-radius:27px;
@@ -1514,16 +1513,23 @@ function renderMenu(categories, products) {
   }
 
   const santaHat=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  santaHat.setAttribute('class','santa-hat');santaHat.setAttribute('viewBox','0 0 42 36');santaHat.setAttribute('aria-hidden','true');
-  santaHat.innerHTML='<path d="M5 27C9 13 19 5 31 4c-2 9 1 17 7 22-10 5-23 6-33 1Z" fill="#c9363d"/><path d="M5 27c10 5 23 4 33-1l3 5c-10 6-27 7-39 0Z" fill="#fff"/><circle cx="32" cy="5" r="5" fill="#fff"/>';
-  categoryBar.appendChild(santaHat);
-  function moveSantaHat(button){
-    if(!button)return;const barRect=categoryBar.getBoundingClientRect(),buttonRect=button.getBoundingClientRect();
-    santaHat.style.left=(buttonRect.left-barRect.left+buttonRect.width/2)+'px';
-    santaHat.style.top=(buttonRect.top-barRect.top+4)+'px';
-    santaHat.classList.add('ready');santaHat.classList.remove('bop');void santaHat.offsetWidth;santaHat.classList.add('bop');
+  santaHat.setAttribute('class','santa-hat');
+  santaHat.setAttribute('viewBox','0 0 52 46');
+  santaHat.setAttribute('aria-hidden','true');
+  santaHat.innerHTML='<path d="M5 34C9 20 20 7 36 5c-2 10 1 19 10 26-11 7-28 8-41 3Z" fill="#c9363d" stroke="#a92731" stroke-width="1.2"/><path d="M5 34c12 6 29 5 41-3l3 7c-12 8-31 9-45 2Z" fill="#fff" stroke="#e8e8e8" stroke-width="1.1"/><path d="M13 25c7-8 15-13 24-16" fill="none" stroke="#ed7378" stroke-width="2" stroke-linecap="round" opacity=".65"/><circle cx="39" cy="5.5" r="6" fill="#fff" stroke="#e8e8e8" stroke-width="1"/>';
+  document.body.appendChild(santaHat);
+  function moveSantaHat(button,animate=true){
+    if(!button)return;
+    const rect=button.getBoundingClientRect();
+    santaHat.style.left=(rect.left+rect.width/2)+'px';
+    santaHat.style.top=(rect.top+3)+'px';
+    santaHat.classList.add('ready');
+    if(animate){santaHat.classList.remove('bop');void santaHat.offsetWidth;santaHat.classList.add('bop');}
   }
-  window.addEventListener('resize',()=>moveSantaHat(categoryBar.querySelector('.category-button.active')),{passive:true});
+  const updateSantaHatPosition=()=>moveSantaHat(categoryBar.querySelector('.category-button.active'),false);
+  window.addEventListener('resize',updateSantaHatPosition,{passive:true});
+  window.addEventListener('scroll',updateSantaHatPosition,{passive:true,capture:true});
+  categoryBar.addEventListener('scroll',updateSantaHatPosition,{passive:true});
 
   /*
     دسته‌های اصلی:
