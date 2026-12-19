@@ -134,10 +134,6 @@ body.dark #snowCanvas{opacity:.82}
   position:relative;display:inline-block;
   font-size:23px;margin:0;font-weight:800;letter-spacing:-.8px;
 }
-.santa-hat{position:fixed;z-index:9999;width:48px;height:42px;left:0;top:0;overflow:visible;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,-88%) rotate(-13deg) scale(.82);transform-origin:72% 88%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));transition:left .68s cubic-bezier(.2,.82,.22,1),top .68s cubic-bezier(.2,.82,.22,1),opacity .2s,transform .68s cubic-bezier(.2,.82,.22,1)}
-.santa-hat.ready{opacity:1;visibility:visible;transform:translate(-50%,-88%) rotate(-13deg) scale(1)}
-.santa-hat.bop{animation:hatBop .58s ease-out}
-@keyframes hatBop{0%{rotate:-13deg;translate:0 -4px}45%{rotate:5deg;translate:0 2px}100%{rotate:-13deg;translate:0 0}}
 
 .brand p{
   font-size:12px;
@@ -945,8 +941,10 @@ const stellaSupabase = window.supabase.createClient(
     const size=f.r*(f.type<.58?2.8:2.25);
     ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rotation);
     ctx.lineCap='round';ctx.lineJoin='round';
-    ctx.strokeStyle='rgba(245,251,255,'+f.alpha+')';ctx.fillStyle='rgba(250,253,255,'+Math.min(1,f.alpha+.13)+')';
-    ctx.lineWidth=Math.max(.5,f.r*.18);ctx.shadowColor='rgba(208,233,255,.72)';ctx.shadowBlur=f.depth<.48?1:2.8;
+    const lightMode=!document.body.classList.contains('dark');
+    ctx.strokeStyle=lightMode?'rgba(91,119,135,'+Math.min(.9,f.alpha+.28)+')':'rgba(245,251,255,'+f.alpha+')';
+    ctx.fillStyle=lightMode?'rgba(103,132,148,'+Math.min(.95,f.alpha+.3)+')':'rgba(250,253,255,'+Math.min(1,f.alpha+.13)+')';
+    ctx.lineWidth=Math.max(.65,f.r*(lightMode?.24:.18));ctx.shadowColor=lightMode?'rgba(78,111,130,.48)':'rgba(208,233,255,.72)';ctx.shadowBlur=f.depth<.48?1:2.8;
     if(f.type<.58){
       for(let i=0;i<6;i++){
         ctx.save();ctx.rotate(i*Math.PI/3);
@@ -976,7 +974,7 @@ const stellaSupabase = window.supabase.createClient(
       const margin=f.r*4+8;
       if(f.y>height+margin){f.y=-margin;f.x=Math.random()*width}
       if(f.x>width+12)f.x=-12;if(f.x< -12)f.x=width+12;
-      if(f.depth<.48){ctx.save();ctx.globalAlpha=f.alpha;ctx.fillStyle='#f8fcff';ctx.shadowColor='rgba(230,244,255,.65)';ctx.shadowBlur=2;ctx.beginPath();ctx.arc(f.x,f.y,f.r*.72,0,Math.PI*2);ctx.fill();ctx.restore()}
+      if(f.depth<.48){const lightMode=!document.body.classList.contains('dark');ctx.save();ctx.globalAlpha=lightMode?Math.min(.9,f.alpha+.25):f.alpha;ctx.fillStyle=lightMode?'#718b9b':'#f8fcff';ctx.shadowColor=lightMode?'rgba(80,111,128,.45)':'rgba(230,244,255,.65)';ctx.shadowBlur=2;ctx.beginPath();ctx.arc(f.x,f.y,f.r*.72,0,Math.PI*2);ctx.fill();ctx.restore()}
       else drawCrystal(f);
     }
     frame=requestAnimationFrame(draw);
@@ -1512,24 +1510,6 @@ function renderMenu(categories, products) {
     return;
   }
 
-  const santaHat=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  santaHat.setAttribute('class','santa-hat');
-  santaHat.setAttribute('viewBox','0 0 52 46');
-  santaHat.setAttribute('aria-hidden','true');
-  santaHat.innerHTML='<path d="M5 34C9 20 20 7 36 5c-2 10 1 19 10 26-11 7-28 8-41 3Z" fill="#c9363d" stroke="#a92731" stroke-width="1.2"/><path d="M5 34c12 6 29 5 41-3l3 7c-12 8-31 9-45 2Z" fill="#fff" stroke="#e8e8e8" stroke-width="1.1"/><path d="M13 25c7-8 15-13 24-16" fill="none" stroke="#ed7378" stroke-width="2" stroke-linecap="round" opacity=".65"/><circle cx="39" cy="5.5" r="6" fill="#fff" stroke="#e8e8e8" stroke-width="1"/>';
-  document.body.appendChild(santaHat);
-  function moveSantaHat(button,animate=true){
-    if(!button)return;
-    const rect=button.getBoundingClientRect();
-    santaHat.style.left=(rect.left+rect.width/2)+'px';
-    santaHat.style.top=(rect.top+3)+'px';
-    santaHat.classList.add('ready');
-    if(animate){santaHat.classList.remove('bop');void santaHat.offsetWidth;santaHat.classList.add('bop');}
-  }
-  const updateSantaHatPosition=()=>moveSantaHat(categoryBar.querySelector('.category-button.active'),false);
-  window.addEventListener('resize',updateSantaHatPosition,{passive:true});
-  window.addEventListener('scroll',updateSantaHatPosition,{passive:true,capture:true});
-  categoryBar.addEventListener('scroll',updateSantaHatPosition,{passive:true});
 
   /*
     دسته‌های اصلی:
@@ -1604,7 +1584,6 @@ function renderMenu(categories, products) {
       });
 
       button.classList.add('active');
-      moveSantaHat(button);
 
       /*
         با انتخاب هر دسته اصلی، زیر دسته‌ها ابتدا مخفی می‌شوند.
