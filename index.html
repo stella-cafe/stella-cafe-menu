@@ -458,11 +458,7 @@ body.dark .product{background:rgba(18,31,28,.76)}
   color:var(--accent);
   font-weight:700;
 }
-.menu-screenshot-btn{position:fixed;z-index:9990;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:linear-gradient(135deg,rgba(49,91,75,.96),rgba(83,126,106,.96));color:#fff;box-shadow:0 8px 26px rgba(24,52,40,.28);font-size:12px;font-weight:700;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-tap-highlight-color:transparent}
-.menu-screenshot-btn svg{width:19px;height:19px;flex:none}
-.menu-screenshot-btn:active{transform:scale(.96)}
-.menu-screenshot-btn:disabled{opacity:.72;cursor:wait}
-@media(max-width:420px){.menu-screenshot-btn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:10px 13px;font-size:11px}}
+
 .stella-fireplace{
   position:relative;width:min(160px,44vw);height:158px;margin:20px auto 4px;
   animation:fireplaceAura 5.5s ease-in-out infinite;
@@ -561,7 +557,7 @@ body.dark .product{background:rgba(18,31,28,.76)}
   transform:scale(.12) rotate(-8deg);
 }
 /* نمایش مطمئن جشن در مرورگرهای موبایل و Safari */
-.christmas-celebration.active{display:grid!important;visibility:visible!important;opacity:1!important;z-index:2147483000;transform:none!important;animation:none!important}
+.christmas-celebration.active{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:2147483000;transform:none!important;animation:none!important}
 .christmas-celebration.active .celebration-message{opacity:1!important;visibility:visible!important;animation:messagePop 5s cubic-bezier(.16,.8,.2,1) both}
 .celebration-glow{position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,#fff0bd55,transparent,#f4a8a055,transparent,#b7dbc655,transparent);filter:blur(18px);animation:celebrationSpin 5s linear both}
 .celebration-message{
@@ -579,6 +575,12 @@ body.dark .product{background:rgba(18,31,28,.76)}
 .santa-hat-icon{position:absolute;z-index:4;left:50%;top:-39px;width:66px;height:53px;display:block;transform:translateX(-50%) rotate(9deg);filter:drop-shadow(0 4px 5px rgba(0,0,0,.38));pointer-events:none}
 .santa-hat-icon svg{display:block;width:100%;height:100%;overflow:visible}
 .celebration-message>span:last-child{font-size:clamp(12px,3vw,16px);color:#fff1dc}
+.celebration-offer{max-width:390px;padding:11px 14px;border:1px solid rgba(255,238,199,.35);border-radius:15px;background:rgba(255,255,255,.09);font-size:clamp(12px,3.2vw,15px);line-height:1.9;color:#fff8e9}
+.celebration-shot-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:47px;margin-top:3px;padding:11px 22px;border:1px solid #fff1c8;border-radius:999px;background:linear-gradient(135deg,#f8d99a,#d9a95c);color:#432d20;font:800 14px inherit;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.24);-webkit-tap-highlight-color:transparent}
+.celebration-shot-btn svg{width:20px;height:20px;flex:none}
+.celebration-shot-btn:active{transform:scale(.97)}
+.celebration-shot-btn:disabled{opacity:.75;cursor:wait}
+.celebration-shot-hint{font-size:10px;color:#f5dfbd;opacity:.9}
 .celebration-kicker{font-size:9px;letter-spacing:3px;color:#f5d9a8;font-weight:700}
 .celebration-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .celebration-particle{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);color:var(--tone);opacity:0;will-change:transform,opacity;animation:particleFall var(--duration) cubic-bezier(.12,.62,.35,1) var(--delay) both}
@@ -927,12 +929,10 @@ body.site-exploding{overflow:hidden}
   <p class="fireplace-credit" dir="ltr">Designed by hoseinnj</p>
 </footer>
 
-<button class="menu-screenshot-btn" id="menuScreenshotBtn" type="button" aria-label="گرفتن اسکرین‌شات از منوی کافه استلا" data-html2canvas-ignore="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span>ذخیره تصویر منو</span></button>
-
 <!-- جشن تعاملی کریسمس -->
 <div class="christmas-celebration" id="christmasCelebration" aria-hidden="true">
   <div class="celebration-glow"></div>
-  <div class="celebration-message"><span class="celebration-kicker">A LITTLE MAGIC FROM STELLA</span><strong class="typing-title"><span class="santa-hat-icon" aria-hidden="true"><svg viewBox="0 0 88 72" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6b68"/><stop offset=".48" stop-color="#d72f3e"/><stop offset="1" stop-color="#8f1729"/></linearGradient><linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f6f1e8"/><stop offset="1" stop-color="#c9c4bd"/></linearGradient></defs><path d="M12 52C20 29 38 12 65 7c-5 13-3 27 9 42-19 9-42 12-62 3Z" fill="url(#hatRed)" stroke="#8f1729" stroke-width="1.5"/><path d="M17 48c17 7 37 6 55-1l7 11c-21 11-48 12-69 1Z" fill="url(#hatFur)" stroke="#d7d1c9" stroke-width="1.5"/><path d="M23 45c10-13 22-23 36-30" fill="none" stroke="#ffaaa0" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="67" cy="8" r="8" fill="url(#hatFur)" stroke="#d7d1c9" stroke-width="1.2"/><circle cx="65" cy="5" r="2" fill="#fff" opacity=".9"/></svg></span><span id="christmasTypingText"></span></strong><span>امیدواریم دلت همیشه پر از شادی باشه ✨</span></div>
+  <div class="celebration-message"><span class="celebration-kicker">A LITTLE MAGIC FROM STELLA</span><strong class="typing-title"><span class="santa-hat-icon" aria-hidden="true"><svg viewBox="0 0 88 72" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6b68"/><stop offset=".48" stop-color="#d72f3e"/><stop offset="1" stop-color="#8f1729"/></linearGradient><linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f6f1e8"/><stop offset="1" stop-color="#c9c4bd"/></linearGradient></defs><path d="M12 52C20 29 38 12 65 7c-5 13-3 27 9 42-19 9-42 12-62 3Z" fill="url(#hatRed)" stroke="#8f1729" stroke-width="1.5"/><path d="M17 48c17 7 37 6 55-1l7 11c-21 11-48 12-69 1Z" fill="url(#hatFur)" stroke="#d7d1c9" stroke-width="1.5"/><path d="M23 45c10-13 22-23 36-30" fill="none" stroke="#ffaaa0" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="67" cy="8" r="8" fill="url(#hatFur)" stroke="#d7d1c9" stroke-width="1.2"/><circle cx="65" cy="5" r="2" fill="#fff" opacity=".9"/></svg></span><span id="christmasTypingText"></span></strong><span>امیدواریم دلت همیشه پر از شادی باشه ✨</span><div class="celebration-offer">🎁 از همین صفحه اسکرین‌شات بگیر و به صندوقدار نشون بده تا تخفیف ویژه‌ات رو دریافت کنی.</div><button class="celebration-shot-btn" id="celebrationShotBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span>شات بگیر و تخفیف بگیر</span></button><span class="celebration-shot-hint">این تصویر رو به صندوقدار کافه استلا نشون بده</span></div>
   <div class="celebration-particles" id="celebrationParticles"></div>
 </div>
 
@@ -1885,7 +1885,7 @@ setupChristmasSeason();
       if(typingTimer){window.clearInterval(typingTimer);typingTimer=null;}
       gift.disabled=false;
       celebrationTimer=null;
-    },5000);
+    },20000);
   }
   gift.addEventListener('click',openGift);
   gift.addEventListener('touchend',function(event){
@@ -1894,10 +1894,11 @@ setupChristmasSeason();
   },{passive:false});
 })();
 
-/* گرفتن تصویر کامل از منوی قابل مشاهده */
-(function setupMenuScreenshot(){
-  const button=document.getElementById('menuScreenshotBtn');
-  if(!button)return;
+/* ثبت اسکرین‌شات از خود صفحه جشن هدیه، نه از منو */
+(function setupCelebrationScreenshot(){
+  const button=document.getElementById('celebrationShotBtn');
+  const celebration=document.getElementById('christmasCelebration');
+  if(!button||!celebration)return;
   let loader=null;
   function loadCaptureLibrary(){
     if(window.html2canvas)return Promise.resolve(window.html2canvas);
@@ -1915,29 +1916,25 @@ setupChristmasSeason();
     if(button.disabled)return;
     const label=button.querySelector('span');
     const original=label.textContent;
-    button.disabled=true;label.textContent='در حال آماده‌سازی تصویر…';
+    button.disabled=true;label.textContent='در حال گرفتن شات…';
     try{
       const capture=await loadCaptureLibrary();
-      const canvas=await capture(document.body,{
-        scale:Math.min(2,window.devicePixelRatio||1),useCORS:true,allowTaint:false,backgroundColor:getComputedStyle(document.body).backgroundColor||'#eef3f1',
-        windowWidth:document.documentElement.clientWidth,windowHeight:document.documentElement.scrollHeight,scrollX:0,scrollY:-window.scrollY,
-        ignoreElements:el=>el.id==='menuScreenshotBtn'||el.id==='snowCanvas'||el.classList?.contains('christmas-celebration')||el.classList?.contains('popup-overlay')
-      });
+      const canvas=await capture(celebration,{scale:Math.min(2,window.devicePixelRatio||1),useCORS:true,backgroundColor:null,logging:false,width:window.innerWidth,height:window.innerHeight,windowWidth:window.innerWidth,windowHeight:window.innerHeight,scrollX:0,scrollY:0});
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-      if(!blob)throw new Error('ساخت فایل تصویر ناموفق بود');
-      const file=new File([blob],'stella-cafe-menu.png',{type:'image/png'});
+      if(!blob)throw new Error('ساخت تصویر ناموفق بود');
+      const file=new File([blob],'stella-christmas-gift.png',{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[file]})){
-        await navigator.share({files:[file],title:'منوی کافه استلا',text:'منوی دیجیتال کافه استلا'});
+        await navigator.share({files:[file],title:'هدیه کریسمس کافه استلا',text:'این تصویر را به صندوقدار کافه استلا نشان بدهید و تخفیف ویژه دریافت کنید.'});
       }else{
         const url=URL.createObjectURL(blob);
-        const link=document.createElement('a');link.href=url;link.download='stella-cafe-menu.png';document.body.appendChild(link);link.click();link.remove();
-        setTimeout(()=>URL.revokeObjectURL(url),1500);
+        const link=document.createElement('a');link.href=url;link.download='stella-christmas-gift.png';document.body.appendChild(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),2000);
       }
-      label.textContent='تصویر آماده شد ✓';
+      label.textContent='شات آماده شد ✓';
     }catch(error){
-      console.error('Menu screenshot failed:',error);label.textContent='خطا؛ دوباره تلاش کن';
+      console.error('Celebration screenshot failed:',error);label.textContent='دوباره امتحان کن';
     }finally{
-      setTimeout(()=>{label.textContent=original;button.disabled=false;},2200);
+      setTimeout(()=>{label.textContent=original;button.disabled=false;},2500);
     }
   });
 })();
