@@ -582,6 +582,13 @@ body.dark .product{background:rgba(18,31,28,.76)}
 .celebration-shot-btn:disabled{opacity:.75;cursor:wait}
 .celebration-close-btn{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:8;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,244,218,.8);border-radius:50%;background:linear-gradient(145deg,#fff1d2,#d9aa67);color:#553523;box-shadow:0 7px 22px rgba(0,0,0,.25),inset 0 1px 0 #fff;font-size:27px;font-weight:800;line-height:1;cursor:pointer;transition:transform .22s ease,filter .22s ease;-webkit-tap-highlight-color:transparent}
 .celebration-close-btn:active{transform:scale(.9) rotate(-8deg);filter:brightness(1.08)}
+.celebration-capture-card{position:fixed;top:calc(18px + env(safe-area-inset-top));left:50%;z-index:2147483647;width:min( calc(100vw - 32px),390px);padding:17px 18px 16px;display:flex;align-items:center;gap:13px;border:1px solid rgba(255,239,199,.95);border-radius:22px;background:linear-gradient(135deg,rgba(255,250,237,.98),rgba(247,224,184,.98));color:#493322;box-shadow:0 18px 55px rgba(28,35,27,.3),inset 0 1px 0 #fff;opacity:0;visibility:hidden;transform:translate(-50%,-145%) rotate(-3deg);pointer-events:none}
+.celebration-capture-card.show{visibility:visible;opacity:1;animation:captureCardDrop .75s cubic-bezier(.16,1.25,.3,1) both}
+.celebration-capture-card .capture-card-icon{width:47px;height:47px;flex:none;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#d9ae68,#f6dfaa);color:#58391f;box-shadow:0 5px 13px #8b63352b}
+.celebration-capture-card .capture-card-icon svg{width:27px;height:27px}
+.celebration-capture-card strong{display:block;font-size:15px;font-weight:900;margin-bottom:3px}
+.celebration-capture-card span{display:block;font-size:12px;line-height:1.7;color:#70543a}
+@keyframes captureCardDrop{0%{opacity:0;transform:translate(-50%,-145%) rotate(-3deg)}72%{opacity:1;transform:translate(-50%,8px) rotate(1deg)}100%{opacity:1;transform:translate(-50%,0) rotate(0)}}
 @keyframes celebrationCardIn{0%{opacity:0;transform:translateY(38px) scale(.72)}72%{opacity:1;transform:translateY(-5px) scale(1.035)}100%{opacity:1;transform:translateY(0) scale(1)}}
 .celebration-shot-hint{font-size:10px;color:#f5dfbd;opacity:.9}
 .celebration-kicker{font-size:9px;letter-spacing:3px;color:#f5d9a8;font-weight:700}
@@ -938,6 +945,10 @@ body.site-exploding{overflow:hidden}
   <button class="celebration-close-btn" id="celebrationCloseBtn" type="button" aria-label="بستن صفحه هدیه" title="بستن">×</button>
   <div class="celebration-message"><span class="celebration-kicker">A LITTLE MAGIC FROM STELLA</span><strong class="typing-title"><span class="santa-hat-icon" aria-hidden="true"><svg viewBox="0 0 88 72" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6b68"/><stop offset=".48" stop-color="#d72f3e"/><stop offset="1" stop-color="#8f1729"/></linearGradient><linearGradient id="hatFur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f6f1e8"/><stop offset="1" stop-color="#c9c4bd"/></linearGradient></defs><path d="M12 52C20 29 38 12 65 7c-5 13-3 27 9 42-19 9-42 12-62 3Z" fill="url(#hatRed)" stroke="#8f1729" stroke-width="1.5"/><path d="M17 48c17 7 37 6 55-1l7 11c-21 11-48 12-69 1Z" fill="url(#hatFur)" stroke="#d7d1c9" stroke-width="1.5"/><path d="M23 45c10-13 22-23 36-30" fill="none" stroke="#ffaaa0" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="67" cy="8" r="8" fill="url(#hatFur)" stroke="#d7d1c9" stroke-width="1.2"/><circle cx="65" cy="5" r="2" fill="#fff" opacity=".9"/></svg></span><span id="christmasTypingText"></span></strong><span>امیدواریم دلت همیشه پر از شادی باشه ✨</span><div class="celebration-offer">🎁 از همین صفحه اسکرین‌شات بگیر و به صندوقدار نشون بده تا تخفیف ویژه‌ات رو دریافت کنی.</div><button class="celebration-shot-btn" id="celebrationShotBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span>شات بگیر و تخفیف بگیر</span></button><span class="celebration-shot-hint">این تصویر رو به صندوقدار کافه استلا نشون بده</span></div>
   <div class="celebration-particles" id="celebrationParticles"></div>
+</div>
+<div class="celebration-capture-card" id="celebrationCaptureCard" role="status" aria-live="polite">
+  <div class="capture-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3Z"/><path d="m18.5 17 .8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.5.8.3-1.7-1.3-1.2 1.8-.2.7-1.6Z"/></svg></div>
+  <div><strong>کارت هدیه‌ات آماده شد! 🎁</strong><span>اسکرین‌شات رو به صندوقدار نشون بده و تخفیفت رو دریافت کن.</span></div>
 </div>
 
 <!-- پنجره اطلاعات مشتری -->
@@ -1915,6 +1926,16 @@ setupChristmasSeason();
   const celebration=document.getElementById('christmasCelebration');
   if(!button||!celebration)return;
   let loader=null;
+  let cardTimer=null;
+  const successCard=document.getElementById('celebrationCaptureCard');
+  function showSuccessCard(){
+    if(!successCard)return;
+    if(cardTimer)window.clearTimeout(cardTimer);
+    successCard.classList.remove('show');
+    void successCard.offsetWidth;
+    successCard.classList.add('show');
+    cardTimer=window.setTimeout(()=>{successCard.classList.remove('show');cardTimer=null;},5200);
+  }
   function loadCaptureLibrary(){
     if(window.html2canvas)return Promise.resolve(window.html2canvas);
     if(loader)return loader;
@@ -1946,6 +1967,7 @@ setupChristmasSeason();
         setTimeout(()=>URL.revokeObjectURL(url),2000);
       }
       label.textContent='شات آماده شد ✓';
+      showSuccessCard();
     }catch(error){
       console.error('Celebration screenshot failed:',error);label.textContent='دوباره امتحان کن';
     }finally{
