@@ -591,6 +591,8 @@ body.dark .product{background:rgba(18,31,28,.76)}
 @keyframes captureCardDrop{0%{opacity:0;transform:translate(-50%,-145%) rotate(-3deg)}72%{opacity:1;transform:translate(-50%,8px) rotate(1deg)}100%{opacity:1;transform:translate(-50%,0) rotate(0)}}
 @keyframes celebrationCardIn{0%{opacity:0;transform:translateY(38px) scale(.72)}72%{opacity:1;transform:translateY(-5px) scale(1.035)}100%{opacity:1;transform:translateY(0) scale(1)}}
 .celebration-shot-hint{font-size:10px;color:#f5dfbd;opacity:.9}
+.celebration-customer-stamp{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:5px;padding:12px 14px;border:1px solid rgba(255,226,183,.8);border-radius:16px;background:linear-gradient(120deg,rgba(255,245,222,.18),rgba(240,198,128,.2));color:#fff4d9;font-size:clamp(15px,4vw,19px);font-weight:900;line-height:1.6;text-shadow:0 2px 8px rgba(0,0,0,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.celebration-customer-stamp .heart{color:#ffb5b5;font-size:1.2em}
 .celebration-kicker{font-size:9px;letter-spacing:3px;color:#f5d9a8;font-weight:700}
 .celebration-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .celebration-particle{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);color:var(--tone);opacity:0;will-change:transform,opacity;animation:particleFall var(--duration) cubic-bezier(.12,.62,.35,1) var(--delay) both}
@@ -1950,12 +1952,21 @@ setupChristmasSeason();
   }
   button.addEventListener('click',async()=>{
     if(button.disabled)return;
+    let customerStamp=null;
     const label=button.querySelector('span');
     const original=label.textContent;
     button.disabled=true;label.textContent='در حال گرفتن شات…';
     try{
       const capture=await loadCaptureLibrary();
+      const messageCard=celebration.querySelector('.celebration-message');
+      if(messageCard){
+        customerStamp=document.createElement('div');
+        customerStamp.className='celebration-customer-stamp';
+        customerStamp.innerHTML='شما مشتری ویژه ما هستید <span class="heart">❤️</span>';
+        messageCard.appendChild(customerStamp);
+      }
       const canvas=await capture(celebration,{scale:Math.min(2,window.devicePixelRatio||1),useCORS:true,backgroundColor:null,logging:false,width:window.innerWidth,height:window.innerHeight,windowWidth:window.innerWidth,windowHeight:window.innerHeight,scrollX:0,scrollY:0});
+      if(customerStamp){customerStamp.remove();customerStamp=null;}
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
       if(!blob)throw new Error('ساخت تصویر ناموفق بود');
       const file=new File([blob],'stella-christmas-gift.png',{type:'image/png'});
@@ -1971,6 +1982,7 @@ setupChristmasSeason();
     }catch(error){
       console.error('Celebration screenshot failed:',error);label.textContent='دوباره امتحان کن';
     }finally{
+      if(customerStamp){customerStamp.remove();customerStamp=null;}
       setTimeout(()=>{label.textContent=original;button.disabled=false;},2500);
     }
   });
