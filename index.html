@@ -460,6 +460,7 @@ body.dark .product{background:rgba(18,31,28,.76)}
 }
 .stella-fireplace{
   position:relative;width:min(260px,78vw);height:158px;margin:20px auto 4px;
+  animation:fireplaceAura 3.2s ease-in-out infinite;
   padding:15px 19px 0;border-radius:20px 20px 14px 14px;
   background:linear-gradient(145deg,#665044,#2c211d 55%,#171513);
   border:2px solid #8e6d54;box-shadow:inset 0 3px 8px rgba(255,230,200,.16),0 12px 32px rgba(0,0,0,.3);
@@ -496,8 +497,15 @@ body.dark .product{background:rgba(18,31,28,.76)}
 .fireplace-logs i:nth-child(2){transform:rotate(12deg)}
 .fire-spark{position:absolute;z-index:4;bottom:42px;width:4px;height:4px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 8px 3px #ff8a28;animation:sparkRise 2.4s linear infinite}
 .spark-one{left:36%;animation-delay:-.8s}.spark-two{left:65%;animation-delay:-1.6s}
+.spark-three{left:48%;bottom:35px;width:3px;height:3px;animation-delay:-.3s;animation-duration:2s}
+.spark-four{left:57%;bottom:48px;width:3px;height:3px;animation-delay:-1.2s;animation-duration:2.8s}
+.fireplace-credit{margin:12px 0 0;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:1.2px;text-shadow:0 1px 10px rgba(255,170,75,.22)}
 .fireplace-mantel{position:absolute;z-index:5;left:-9px;right:-9px;top:7px;height:13px;border-radius:8px;background:linear-gradient(#c49a73,#674936 55%,#3a2920);box-shadow:0 4px 8px rgba(0,0,0,.35)}
 .fireplace-base{position:absolute;bottom:0;left:8px;right:8px;height:10px;border-radius:0 0 12px 12px;background:linear-gradient(#9b765b,#3a2921)}
+@keyframes fireplaceAura{
+  0%,100%{box-shadow:inset 0 3px 8px rgba(255,230,200,.16),0 10px 24px rgba(255,105,30,.12),0 12px 32px rgba(0,0,0,.3)}
+  50%{box-shadow:inset 0 3px 10px rgba(255,230,200,.22),0 10px 38px rgba(255,105,30,.3),0 12px 32px rgba(0,0,0,.3)}
+}
 @keyframes flameDance{
   0%{transform:scale(.82,.88) rotate(-7deg);filter:brightness(.92) drop-shadow(0 0 6px #ff6b1b)}
   35%{transform:scale(1.05,1.08) rotate(4deg)}
@@ -820,9 +828,11 @@ body.dark .product{background:rgba(18,31,28,.76)}
       <div class="fireplace-flames"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="fireplace-logs"><i></i><i></i></div>
       <span class="fire-spark spark-one"></span><span class="fire-spark spark-two"></span>
+      <span class="fire-spark spark-three"></span><span class="fire-spark spark-four"></span>
     </div>
     <div class="fireplace-mantel"></div><div class="fireplace-base"></div>
   </div>
+  <p class="fireplace-credit" dir="ltr">Designed by hoseinnj</p>
 </footer>
 
 <!-- پنجره اطلاعات مشتری -->
