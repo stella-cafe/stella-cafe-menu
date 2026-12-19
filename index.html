@@ -134,8 +134,8 @@ body.dark #snowCanvas{opacity:.82}
   position:relative;display:inline-block;
   font-size:23px;margin:0;font-weight:800;letter-spacing:-.8px;
 }
-.santa-hat{position:absolute;z-index:6;width:35px;height:30px;left:0;top:0;overflow:visible;pointer-events:none;opacity:0;transform:translate(-50%,-55%) rotate(-13deg) scale(.72);transform-origin:75% 90%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.24));transition:left .62s cubic-bezier(.22,.8,.25,1),top .62s cubic-bezier(.22,.8,.25,1),opacity .2s,transform .62s cubic-bezier(.22,.8,.25,1)}
-.santa-hat.ready{opacity:1;transform:translate(-50%,-55%) rotate(-13deg) scale(1)}
+.santa-hat{position:absolute;z-index:50;width:32px;height:27px;left:0;top:0;overflow:visible;pointer-events:none;opacity:0;transform:translate(-50%,-86%) rotate(-13deg) scale(.72);transform-origin:75% 90%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.24));transition:left .62s cubic-bezier(.22,.8,.25,1),top .62s cubic-bezier(.22,.8,.25,1),opacity .2s,transform .62s cubic-bezier(.22,.8,.25,1)}
+.santa-hat.ready{opacity:1;transform:translate(-50%,-86%) rotate(-13deg) scale(1)}
 .santa-hat.bop{animation:hatBop .55s ease-out}
 @keyframes hatBop{0%{rotate:-13deg;translate:0 -4px}45%{rotate:5deg;translate:0 2px}100%{rotate:-13deg;translate:0 0}}
 
@@ -235,8 +235,9 @@ body.dark #snowCanvas{opacity:.82}
   margin:0;
 }
 
-.category-bar{
+ .category-bar{
   position:relative;
+  z-index:8;
   display:flex;
   flex-wrap:wrap;
   gap:12px;
@@ -934,7 +935,7 @@ const stellaSupabase = window.supabase.createClient(
     canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
     flakes=Array.from({length:count},()=>{const depth=Math.random();return{
       x:Math.random()*width,y:Math.random()*height,
-      r:depth<.48?Math.random()*1.25+1.05:Math.random()*2.2+2.05,
+      r:depth<.48?Math.random()*.72+.58:Math.random()*1.25+.8,
       speed:depth<.48?Math.random()*.42+.28:Math.random()*.9+.55,
       drift:Math.random()*.34-.17,phase:Math.random()*Math.PI*2,
       alpha:depth<.48?Math.random()*.24+.28:Math.random()*.28+.55,
@@ -942,11 +943,11 @@ const stellaSupabase = window.supabase.createClient(
     }});
   }
   function drawCrystal(f){
-    const size=f.r*(f.type<.58?3.1:2.5);
+    const size=f.r*(f.type<.58?2.8:2.25);
     ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rotation);
     ctx.lineCap='round';ctx.lineJoin='round';
     ctx.strokeStyle='rgba(245,251,255,'+f.alpha+')';ctx.fillStyle='rgba(250,253,255,'+Math.min(1,f.alpha+.13)+')';
-    ctx.lineWidth=Math.max(.65,f.r*.19);ctx.shadowColor='rgba(208,233,255,.8)';ctx.shadowBlur=f.depth<.48?1.8:4.2;
+    ctx.lineWidth=Math.max(.5,f.r*.18);ctx.shadowColor='rgba(208,233,255,.72)';ctx.shadowBlur=f.depth<.48?1:2.8;
     if(f.type<.58){
       for(let i=0;i<6;i++){
         ctx.save();ctx.rotate(i*Math.PI/3);
@@ -1519,7 +1520,7 @@ function renderMenu(categories, products) {
   function moveSantaHat(button){
     if(!button)return;const barRect=categoryBar.getBoundingClientRect(),buttonRect=button.getBoundingClientRect();
     santaHat.style.left=(buttonRect.left-barRect.left+buttonRect.width/2)+'px';
-    santaHat.style.top=(buttonRect.top-barRect.top+2)+'px';
+    santaHat.style.top=(buttonRect.top-barRect.top+4)+'px';
     santaHat.classList.add('ready');santaHat.classList.remove('bop');void santaHat.offsetWidth;santaHat.classList.add('bop');
   }
   window.addEventListener('resize',()=>moveSantaHat(categoryBar.querySelector('.category-button.active')),{passive:true});
