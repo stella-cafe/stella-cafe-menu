@@ -55,6 +55,8 @@ body{
   min-height:100vh;
   font-family:'Vazirmatn',Tahoma,sans-serif;
   color:var(--text);
+  position:relative;
+  isolation:isolate;
   background:
     radial-gradient(ellipse at 8% 8%,rgba(205,226,220,.72),transparent 38%),
     radial-gradient(ellipse at 92% 30%,rgba(231,213,207,.48),transparent 36%),
@@ -95,12 +97,14 @@ button,input{font-family:inherit;color:inherit}
 }
 
 #snowCanvas{
-  position:fixed;inset:0;width:100%;height:100%;
-  z-index:9999;pointer-events:none;opacity:1;
+  position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;
+  z-index:2;pointer-events:none;opacity:.78;
+  transform:translate3d(0,0,0);will-change:transform;
 }
-body.dark #snowCanvas{opacity:.92}
+.header,.main,.footer{position:relative;z-index:3}
+.header{overflow:hidden}
+body.dark #snowCanvas{opacity:.82}
 
-.header{position:relative;overflow:hidden}
 .header::after{
   content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
   background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.22) 48%,transparent 72%);
@@ -127,11 +131,16 @@ body.dark #snowCanvas{opacity:.92}
 }
 
 .brand h1{
-  font-size:23px;
-  margin:0;
-  font-weight:800;
-  letter-spacing:-.8px;
+  position:relative;display:inline-block;
+  font-size:23px;margin:0;font-weight:800;letter-spacing:-.8px;
 }
+.santa-hat{
+  position:absolute;width:34px;height:29px;right:-5px;top:-23px;
+  overflow:visible;transform:rotate(-13deg);transform-origin:75% 90%;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.2));
+  animation:hatBop 3.2s ease-in-out infinite;
+}
+@keyframes hatBop{0%,100%{transform:rotate(-13deg) translateY(0)}50%{transform:rotate(-8deg) translateY(-2px)}}
 
 .brand p{
   font-size:12px;
@@ -342,14 +351,14 @@ body.dark #snowCanvas{opacity:.92}
   flex-direction:column;
   border:1px solid var(--border);
   border-radius:29px;
-  background:var(--glass);
-  backdrop-filter:blur(25px);
-  -webkit-backdrop-filter:blur(25px);
+  background:rgba(18,31,28,.76);
+  backdrop-filter:blur(28px) saturate(135%);
+  -webkit-backdrop-filter:blur(28px) saturate(135%);
   box-shadow:var(--shadow);
-  transition:transform .35s,background .35s,border-color .35s,box-shadow .35s;
-  animation:cardArrive .55s both;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),background .55s,border-color .55s,box-shadow .55s;
+  animation:cardArrive .9s cubic-bezier(.2,.7,.2,1) both;
 }
-@keyframes cardArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardArrive{0%{opacity:0;transform:translateY(18px)}70%{opacity:1;transform:translateY(-2px)}100%{opacity:1;transform:translateY(0)}}
 
 .product::before{
   content:'';
@@ -449,54 +458,53 @@ body.dark #snowCanvas{opacity:.92}
   font-weight:700;
 }
 .stella-fireplace{
-  position:relative;width:min(230px,75vw);height:132px;margin:18px auto 2px;
-  overflow:hidden;border:1px solid rgba(226,157,103,.28);border-radius:24px 24px 17px 17px;
-  background:linear-gradient(180deg,rgba(25,34,32,.96),rgba(12,19,18,.98));
-  box-shadow:inset 0 0 25px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.16);
+  position:relative;width:min(260px,78vw);height:158px;margin:20px auto 4px;
+  padding:15px 19px 0;border-radius:20px 20px 14px 14px;
+  background:linear-gradient(145deg,#665044,#2c211d 55%,#171513);
+  border:2px solid #8e6d54;box-shadow:inset 0 3px 8px rgba(255,230,200,.16),0 12px 32px rgba(0,0,0,.3);
+  isolation:isolate;
 }
-.stella-fireplace::before{
-  content:'';position:absolute;inset:9px 13px 15px;border:5px solid #55463d;
-  border-bottom-width:8px;border-radius:48% 48% 12px 12px;
-  box-shadow:inset 0 0 0 2px rgba(236,191,143,.15);
+.fireplace-opening{
+  position:relative;height:119px;overflow:hidden;border:7px solid #3c2b24;
+  border-bottom-width:10px;border-radius:48% 48% 8px 8px;
+  background:radial-gradient(ellipse at 50% 80%,#6b2b13 0%,#21130f 55%,#100e0d 100%);
+  box-shadow:inset 0 0 18px #000;
 }
 .fireplace-glow{
-  position:absolute;z-index:1;left:50%;bottom:18px;width:130px;height:95px;
+  position:absolute;z-index:1;left:50%;bottom:-10px;width:160px;height:115px;
   transform:translateX(-50%);border-radius:50%;
-  background:radial-gradient(ellipse,rgba(255,145,48,.48),rgba(255,89,25,.15) 48%,transparent 72%);
-  filter:blur(8px);animation:fireGlow 1.8s ease-in-out infinite alternate;
+  background:radial-gradient(ellipse,rgba(255,166,45,.8),rgba(255,76,15,.28) 48%,transparent 72%);
+  filter:blur(9px);animation:fireGlow 2.2s ease-in-out infinite alternate;
 }
-.fireplace-flames{
-  position:absolute;z-index:2;left:50%;bottom:35px;display:flex;align-items:flex-end;
-  gap:3px;transform:translateX(-50%);height:65px;
-}
+.fireplace-flames{position:absolute;z-index:2;left:50%;bottom:16px;display:flex;align-items:flex-end;gap:0;transform:translateX(-50%);height:82px}
 .fireplace-flames i{
-  display:block;width:24px;height:49px;border-radius:55% 45% 50% 50%;
+  display:block;width:24px;height:48px;margin:0 -2px;border-radius:60% 40% 55% 45%;
   transform-origin:50% 100%;
-  background:linear-gradient(to top,#ff4b16 0%,#ff9b27 48%,#ffe8a0 82%,transparent 100%);
-  filter:drop-shadow(0 0 7px rgba(255,117,30,.8));
-  animation:flameDance .75s ease-in-out infinite alternate;
+  background:linear-gradient(to top,#e52d08 0%,#ff7218 42%,#ffc044 76%,#fff0ae 94%,transparent 100%);
+  filter:drop-shadow(0 0 8px rgba(255,115,22,.95));animation:flameDance 1.05s ease-in-out infinite alternate;
 }
-.fireplace-flames i:nth-child(2){height:64px;width:29px;animation-delay:-.42s}
-.fireplace-flames i:nth-child(3){height:43px;animation-delay:-.2s}
-.fireplace-logs{position:absolute;z-index:3;left:50%;bottom:25px;width:112px;height:22px;transform:translateX(-50%)}
+.fireplace-flames i:nth-child(2){height:72px;width:29px;animation-delay:-.65s}
+.fireplace-flames i:nth-child(3){height:58px;animation-delay:-.25s}
+.fireplace-flames i:nth-child(4){height:69px;width:27px;animation-delay:-.8s}
+.fireplace-flames i:nth-child(5){height:43px;animation-delay:-.4s}
+.fireplace-logs{position:absolute;z-index:3;left:50%;bottom:9px;width:128px;height:23px;transform:translateX(-50%)}
 .fireplace-logs i{
-  position:absolute;left:7px;top:7px;width:98px;height:13px;border-radius:10px;
-  background:linear-gradient(180deg,#9a6040,#4a2d24);border:1px solid #bd8050;
-  box-shadow:0 2px 4px #160e0b;
+  position:absolute;left:5px;top:5px;width:118px;height:13px;border-radius:12px;
+  background:linear-gradient(180deg,#bd8051,#573322 65%,#291912);border:1px solid #d49a61;box-shadow:0 3px 5px #090706;
 }
-.fireplace-logs i:nth-child(2){transform:rotate(13deg)}
-.fireplace-logs i:nth-child(3){transform:rotate(-13deg)}
-.fireplace-base{
-  position:absolute;z-index:4;bottom:0;left:0;right:0;height:13px;
-  background:linear-gradient(#80604c,#392a24);border-radius:0 0 16px 16px;
-}
+.fireplace-logs i:nth-child(2){transform:rotate(12deg)}
+.fire-spark{position:absolute;z-index:4;bottom:42px;width:4px;height:4px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 8px 3px #ff8a28;animation:sparkRise 2.4s linear infinite}
+.spark-one{left:36%;animation-delay:-.8s}.spark-two{left:65%;animation-delay:-1.6s}
+.fireplace-mantel{position:absolute;z-index:5;left:-9px;right:-9px;top:7px;height:13px;border-radius:8px;background:linear-gradient(#c49a73,#674936 55%,#3a2920);box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.fireplace-base{position:absolute;bottom:0;left:8px;right:8px;height:10px;border-radius:0 0 12px 12px;background:linear-gradient(#9b765b,#3a2921)}
 @keyframes flameDance{
-  0%{transform:scale(.88,.9) rotate(-5deg);filter:brightness(.9) drop-shadow(0 0 5px #ff7b24)}
-  100%{transform:scale(1.08,1.12) rotate(5deg);filter:brightness(1.25) drop-shadow(0 0 11px #ffb13b)}
+  0%{transform:scale(.82,.88) rotate(-7deg);filter:brightness(.92) drop-shadow(0 0 6px #ff6b1b)}
+  35%{transform:scale(1.05,1.08) rotate(4deg)}
+  70%{transform:scale(.9,1.16) rotate(-3deg);filter:brightness(1.22) drop-shadow(0 0 12px #ffb13b)}
+  100%{transform:scale(1.08,.96) rotate(7deg)}
 }
-@keyframes fireGlow{from{opacity:.55;transform:translateX(-50%) scale(.88)}to{opacity:1;transform:translateX(-50%) scale(1.12)}}
-
-
+@keyframes fireGlow{0%{opacity:.65;transform:translateX(-50%) scale(.9)}50%{opacity:1;transform:translateX(-50%) scale(1.1)}100%{opacity:.78;transform:translateX(-50%) scale(.96)}}
+@keyframes sparkRise{0%{opacity:0;transform:translateY(12px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-48px) translateX(8px) scale(.1)}}
 /* پنجره ثبت اطلاعات مشتری */
 
 .popup-overlay{
@@ -653,6 +661,8 @@ body.dark #snowCanvas{opacity:.92}
 }
 
 @media(max-width:600px){
+  .brand h1{font-size:17px}
+  .santa-hat{width:28px;height:24px;top:-19px;right:-4px}
   .header{
     padding:14px 15px;
     border-radius:27px;
@@ -753,7 +763,13 @@ body.dark #snowCanvas{opacity:.92}
       alt="لوگوی کافه استلا">
 
     <div>
-      <h1>کافه استلا</h1>
+      <h1>کافه استلا
+        <svg class="santa-hat" viewBox="0 0 42 36" aria-hidden="true">
+          <path d="M5 27C9 13 19 5 31 4c-2 9 1 17 7 22-10 5-23 6-33 1Z" fill="#c9363d"/>
+          <path d="M5 27c10 5 23 4 33-1l3 5c-10 6-27 7-39 0Z" fill="#fff"/>
+          <circle cx="32" cy="5" r="5" fill="#fff"/>
+        </svg>
+      </h1>
       <p>سو سوی امیدی در شلوغی شهر</p>
     </div>
   </div>
@@ -805,10 +821,13 @@ body.dark #snowCanvas{opacity:.92}
   <span>کافه استلا</span>
   <p>با عشق برای شما</p>
   <div class="stella-fireplace" role="img" aria-label="شومینه زمستانی با هیزم و شعله‌های گرم">
-    <div class="fireplace-glow"></div>
-    <div class="fireplace-flames"><i></i><i></i><i></i></div>
-    <div class="fireplace-logs"><i></i><i></i><i></i></div>
-    <div class="fireplace-base"></div>
+    <div class="fireplace-opening">
+      <div class="fireplace-glow"></div>
+      <div class="fireplace-flames"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="fireplace-logs"><i></i><i></i></div>
+      <span class="fire-spark spark-one"></span><span class="fire-spark spark-two"></span>
+    </div>
+    <div class="fireplace-mantel"></div><div class="fireplace-base"></div>
   </div>
 </footer>
 
@@ -914,12 +933,12 @@ const stellaSupabase = window.supabase.createClient(
   if(!canvas)return;
   const ctx=canvas.getContext('2d',{alpha:true});
   if(!ctx)return;
-  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let width=0,height=0,flakes=[],frame=0,running=true;
+  let width=0,height=0,flakes=[],frame=0,running=true,scrollTick=false;
   const count=Math.min(240,Math.max(120,Math.floor(window.innerWidth/3.2)));
   function resize(){
-    const dpr=Math.min(window.devicePixelRatio||1,2);
-    width=window.innerWidth;height=window.innerHeight;
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    width=Math.max(document.documentElement.clientWidth,window.innerWidth);
+    height=window.visualViewport?window.visualViewport.height:window.innerHeight;
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     canvas.style.width=width+'px';canvas.style.height=height+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -942,6 +961,12 @@ const stellaSupabase = window.supabase.createClient(
   }
   resize();draw();
   window.addEventListener('resize',resize,{passive:true});
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',resize,{passive:true});
+  window.addEventListener('scroll',()=>{
+    if(scrollTick)return;
+    scrollTick=true;
+    requestAnimationFrame(()=>{canvas.style.transform='translate3d(0,0,0)';scrollTick=false});
+  },{passive:true});
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){running=false;cancelAnimationFrame(frame)}
     else if(!running){running=true;draw()}
