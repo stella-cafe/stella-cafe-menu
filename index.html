@@ -521,6 +521,69 @@ body.dark .product{background:rgba(18,31,28,.76)}
 }
 @keyframes fireGlow{0%{opacity:.72;transform:translateX(-50%) scale(.97)}50%{opacity:.84;transform:translateX(-50%) scale(1.02)}100%{opacity:.75;transform:translateX(-50%) scale(.99)}}
 @keyframes sparkRise{0%{opacity:0;transform:translateY(12px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-48px) translateX(8px) scale(.1)}}
+/* هدیه کوچک بالای شومینه */
+.fireplace-center{position:relative;isolation:isolate}
+.christmas-gift{
+  position:absolute;z-index:9;left:50%;top:-27px;width:51px;height:47px;
+  padding:0;border:0;background:transparent;cursor:pointer;
+  transform:translateX(-50%);filter:drop-shadow(0 5px 7px rgba(0,0,0,.24));
+  animation:giftWiggle 2.8s ease-in-out infinite;
+  -webkit-tap-highlight-color:transparent;
+}
+.gift-box{
+  position:absolute;left:7px;right:7px;bottom:2px;height:28px;border-radius:4px 4px 7px 7px;
+  background:linear-gradient(135deg,#d95b55,#a92f39 70%);border:1px solid rgba(255,235,203,.75);
+  box-shadow:inset 0 3px 5px rgba(255,255,255,.2),0 4px 8px rgba(0,0,0,.2);
+}
+.gift-ribbon{position:absolute;z-index:2;left:21px;bottom:2px;width:9px;height:28px;background:linear-gradient(90deg,#f6d68d,#fff0bd,#c99a50)}
+.gift-ribbon::after{content:"";position:absolute;left:-14px;top:-5px;width:36px;height:7px;border-radius:3px;background:linear-gradient(#fff0bd,#d7ad64)}
+.gift-bow{position:absolute;z-index:3;left:15px;top:2px;width:20px;height:13px;border:4px solid #f4d28a;border-radius:80% 20% 75% 25%;transform:rotate(12deg)}
+.gift-bow::after{content:"";position:absolute;width:18px;height:12px;left:4px;top:-4px;border:4px solid #f4d28a;border-radius:20% 80% 25% 75%;transform:rotate(52deg)}
+.gift-sparkle{position:absolute;color:#ffe7a7;text-shadow:0 0 8px #ffbd5b;font-size:12px;animation:giftTwinkle 1.8s ease-in-out infinite}
+.gift-sparkle-one{right:-5px;top:5px}.gift-sparkle-two{left:-5px;top:19px;animation-delay:-.8s}
+.christmas-gift:hover{filter:drop-shadow(0 0 12px rgba(255,205,119,.85))}
+.christmas-gift:focus-visible{outline:2px solid #ffe6aa;outline-offset:5px;border-radius:12px}
+@keyframes giftWiggle{0%,100%{transform:translateX(-50%) rotate(-2deg) translateY(0)}25%{transform:translateX(-50%) rotate(2.5deg) translateY(-2px)}50%{transform:translateX(-50%) rotate(-1deg) translateY(0)}75%{transform:translateX(-50%) rotate(2deg) translateY(-1px)}}
+@keyframes giftTwinkle{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+
+/* انفجار شادی پنج‌ثانیه‌ای */
+.christmas-celebration{
+  position:fixed;inset:0;z-index:9998;display:grid;place-items:center;overflow:hidden;
+  pointer-events:none;opacity:0;visibility:hidden;
+  background:radial-gradient(ellipse at center,rgba(255,246,225,.97),rgba(255,224,204,.88) 45%,rgba(47,73,62,.94) 100%);
+  transform:scale(.12) rotate(-8deg);
+}
+.christmas-celebration.active{visibility:visible;animation:celebrationScreen 5s cubic-bezier(.18,.72,.2,1) both}
+.celebration-glow{position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,#fff0bd55,transparent,#f4a8a055,transparent,#b7dbc655,transparent);filter:blur(18px);animation:celebrationSpin 5s linear both}
+.celebration-message{
+  position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;
+  width:min(88vw,520px);padding:30px 20px;text-align:center;color:#fffaf0;
+  border:1px solid rgba(255,255,255,.55);border-radius:30px;
+  background:linear-gradient(145deg,rgba(42,65,54,.78),rgba(94,57,51,.72));
+  box-shadow:0 25px 90px rgba(28,38,30,.28),inset 0 1px 0 rgba(255,255,255,.35);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  animation:messagePop 5s cubic-bezier(.16,.8,.2,1) both;
+}
+.celebration-message strong{font-size:clamp(34px,9vw,66px);line-height:1.35;text-shadow:0 4px 18px rgba(0,0,0,.24)}
+.celebration-message>span:last-child{font-size:clamp(12px,3vw,16px);color:#fff1dc}
+.celebration-kicker{font-size:9px;letter-spacing:3px;color:#f5d9a8;font-weight:700}
+.celebration-particles{position:absolute;inset:0;overflow:hidden}
+.celebration-particle{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);color:var(--tone);opacity:0;will-change:transform,opacity;animation:particleFall var(--duration) cubic-bezier(.12,.62,.35,1) var(--delay) both}
+.celebration-particle.flower{font-family:Georgia,serif;text-shadow:0 2px 8px currentColor}
+.celebration-particle.confetti{width:9px;height:17px;border-radius:3px;background:var(--tone);font-size:0;box-shadow:0 0 8px #fff5}
+.site-exploding .header,.site-exploding .main,.site-exploding .footer{animation:siteJoyBurst 5s cubic-bezier(.18,.72,.2,1) both;transform-origin:50% 50%}
+@keyframes celebrationScreen{0%{opacity:0;transform:scale(.08) rotate(-12deg)}9%{opacity:1;transform:scale(1.08) rotate(2deg)}16%{transform:scale(.98) rotate(-1deg)}23%,83%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(1.2) rotate(4deg);visibility:hidden}}
+@keyframes celebrationSpin{0%{transform:rotate(0) scale(.5);opacity:0}15%{opacity:1}100%{transform:rotate(330deg) scale(1.4);opacity:.2}}
+@keyframes messagePop{0%,5%{opacity:0;transform:translateY(50px) scale(.35) rotate(-7deg)}16%{opacity:1;transform:translateY(-8px) scale(1.06) rotate(1deg)}24%,78%{opacity:1;transform:translateY(0) scale(1) rotate(0)}100%{opacity:0;transform:translateY(-35px) scale(.8)}}
+@keyframes particleFall{0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(0) scale(.3)}10%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),115vh,0) rotate(var(--spin)) scale(1.25)}}
+@keyframes siteJoyBurst{0%,100%{transform:translate(0,0) rotate(0) scale(1)}5%{transform:translate(3px,-2px) rotate(1deg) scale(1.015)}10%{transform:translate(-4px,2px) rotate(-1.2deg) scale(.99)}17%{transform:translate(2px,0) rotate(.5deg) scale(1.025)}25%,78%{transform:translate(0,0) rotate(0) scale(1)}85%{transform:scale(1.015)}100%{transform:scale(1)}}
+body.site-exploding{overflow:hidden}
+@media(prefers-reduced-motion:reduce){
+  .christmas-gift{animation:none}
+  .christmas-celebration.active{animation:celebrationScreen 5s ease both}
+  .site-exploding .header,.site-exploding .main,.site-exploding .footer{animation:none}
+}
+
 /* پنجره ثبت اطلاعات مشتری */
 
 .popup-overlay{
@@ -829,8 +892,12 @@ body.dark .product{background:rgba(18,31,28,.76)}
 <footer class="footer">
   <span>کافه استلا</span>
   <p>با عشق برای شما</p>
-  <div class="christmas-scene" id="christmasScene" aria-label="شومینه کریسمسی با کادوها">
+  <div class="christmas-scene" id="christmasScene" aria-label="شومینه کریسمسی با یک هدیه تعاملی">
     <div class="fireplace-center">
+      <button class="christmas-gift" id="christmasGift" type="button" aria-label="باز کردن هدیه کریسمس و جشن گرفتن">
+        <span class="gift-box"></span><span class="gift-ribbon"></span><span class="gift-bow"></span>
+        <span class="gift-sparkle gift-sparkle-one">✦</span><span class="gift-sparkle gift-sparkle-two">✧</span>
+      </button>
       <div class="stella-fireplace" role="img" aria-label="شومینه زمستانی با هیزم و شعله‌های گرم">
     <div class="fireplace-opening">
       <div class="fireplace-glow"></div>
@@ -845,6 +912,13 @@ body.dark .product{background:rgba(18,31,28,.76)}
   </div>
   <p class="fireplace-credit" dir="ltr">Designed by hoseinnj</p>
 </footer>
+
+<!-- جشن تعاملی کریسمس -->
+<div class="christmas-celebration" id="christmasCelebration" aria-hidden="true">
+  <div class="celebration-glow"></div>
+  <div class="celebration-message"><span class="celebration-kicker">A LITTLE MAGIC FROM STELLA</span><strong>کریسمس مبارک!</strong><span>امیدواریم دلت همیشه پر از شادی باشه ✨</span></div>
+  <div class="celebration-particles" id="celebrationParticles"></div>
+</div>
 
 <!-- پنجره اطلاعات مشتری -->
 
@@ -1737,6 +1811,53 @@ function setupChristmasSeason(){
   scene.classList.toggle('is-visible',isChristmasSeason);
 }
 setupChristmasSeason();
+
+/* باز کردن هدیه: جشن تمام‌صفحه و بازگشت خودکار پس از پنج ثانیه */
+(function setupChristmasGift(){
+  const gift=document.getElementById('christmasGift');
+  const celebration=document.getElementById('christmasCelebration');
+  const particles=document.getElementById('celebrationParticles');
+  if(!gift||!celebration||!particles)return;
+  let celebrating=false;
+  const colors=['#f5c66f','#e88983','#9fc9b5','#fff0d2','#d8a6c8','#f4e3a1','#b9d6ec'];
+  function makeParticles(){
+    particles.replaceChildren();
+    const fragment=document.createDocumentFragment();
+    for(let i=0;i<105;i++){
+      const piece=document.createElement('span');
+      const flower=i%3===0;
+      piece.className='celebration-particle'+(flower?' flower':' confetti');
+      if(flower)piece.textContent=['✿','❀','✽','✾','✧'][i%5];
+      piece.style.setProperty('--x',Math.random()*100+'%');
+      piece.style.setProperty('--tone',colors[i%colors.length]);
+      piece.style.setProperty('--size',(flower?16+Math.random()*25:8+Math.random()*9)+'px');
+      piece.style.setProperty('--duration',(2.4+Math.random()*2.2)+'s');
+      piece.style.setProperty('--delay',(Math.random()*.75)+'s');
+      piece.style.setProperty('--drift',(Math.random()*180-90)+'px');
+      piece.style.setProperty('--spin',(Math.random()*1000-500)+'deg');
+      fragment.appendChild(piece);
+    }
+    particles.appendChild(fragment);
+  }
+  function openGift(){
+    if(celebrating)return;
+    celebrating=true;
+    makeParticles();
+    document.body.classList.add('site-exploding');
+    celebration.classList.add('active');
+    celebration.setAttribute('aria-hidden','false');
+    gift.disabled=true;
+    window.setTimeout(()=>{
+      celebration.classList.remove('active');
+      celebration.setAttribute('aria-hidden','true');
+      document.body.classList.remove('site-exploding');
+      particles.replaceChildren();
+      gift.disabled=false;
+      celebrating=false;
+    },5000);
+  }
+  gift.addEventListener('click',openGift);
+})();
 
 /* شروع برنامه */
 
