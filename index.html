@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#edf0e8">
+<meta name="theme-color" content="#eef3f1">
 <meta name="description" content="منوی دیجیتال کافه استلا">
 <title>کافه استلا</title>
 
@@ -17,28 +17,30 @@
 <style>
 :root {
   color-scheme: light;
-  --bg:#edf0e8;
-  --glass:rgba(255,255,255,.48);
-  --glass-hover:rgba(255,255,255,.72);
-  --border:rgba(255,255,255,.75);
-  --text:#344638;
-  --muted:#829082;
-  --accent:#738d70;
-  --accent2:#a6b99b;
-  --shadow:0 12px 35px rgba(69,88,67,.08);
+  --bg:#eef3f1;
+  --glass:rgba(255,255,255,.60);
+  --glass-hover:rgba(255,255,255,.82);
+  --border:rgba(255,255,255,.88);
+  --text:#30443e;
+  --muted:#7d918b;
+  --accent:#6f9185;
+  --accent2:#b7cbc4;
+  --warm:#b96f68;
+  --shadow:0 14px 38px rgba(65,91,83,.10);
 }
 
 body.dark {
   color-scheme:dark;
-  --bg:#18221d;
-  --glass:rgba(255,255,255,.055);
-  --glass-hover:rgba(255,255,255,.11);
-  --border:rgba(255,255,255,.12);
-  --text:#edf1e9;
-  --muted:#a3b0a3;
-  --accent:#a9c39e;
-  --accent2:#718b70;
-  --shadow:0 12px 35px rgba(0,0,0,.17);
+  --bg:#172522;
+  --glass:rgba(235,247,243,.075);
+  --glass-hover:rgba(235,247,243,.13);
+  --border:rgba(224,241,235,.16);
+  --text:#edf5f1;
+  --muted:#a8beb6;
+  --accent:#a9c9bd;
+  --accent2:#789f91;
+  --warm:#d99a91;
+  --shadow:0 14px 38px rgba(0,0,0,.22);
 }
 
 *{box-sizing:border-box}
@@ -54,9 +56,9 @@ body{
   font-family:'Vazirmatn',Tahoma,sans-serif;
   color:var(--text);
   background:
-    radial-gradient(ellipse at 10% 10%,rgba(172,196,155,.38),transparent 40%),
-    radial-gradient(ellipse at 90% 35%,rgba(192,207,177,.38),transparent 38%),
-    radial-gradient(ellipse at 45% 100%,rgba(180,196,166,.3),transparent 45%),
+    radial-gradient(ellipse at 8% 8%,rgba(205,226,220,.72),transparent 38%),
+    radial-gradient(ellipse at 92% 30%,rgba(231,213,207,.48),transparent 36%),
+    radial-gradient(ellipse at 48% 100%,rgba(194,218,210,.48),transparent 44%),
     var(--bg);
   background-attachment:fixed;
   transition:background .35s,color .35s;
@@ -90,6 +92,23 @@ button,input{font-family:inherit;color:inherit}
   border:1px solid var(--border);
   border-radius:35px;
   box-shadow:var(--shadow);
+}
+
+#snowCanvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:20;pointer-events:none;opacity:.88;
+}
+body.dark #snowCanvas{opacity:.68}
+
+.header{position:relative;overflow:hidden}
+.header::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.22) 48%,transparent 72%);
+  transform:translateX(110%);animation:winterShimmer 9s ease-in-out infinite;
+}
+@keyframes winterShimmer{
+  0%,65%{transform:translateX(110%)}
+  85%,100%{transform:translateX(-110%)}
 }
 
 .brand{
@@ -183,9 +202,20 @@ button,input{font-family:inherit;color:inherit}
 }
 
 .intro{
-  text-align:center;
-  margin-bottom:35px;
+  position:relative;text-align:center;margin-bottom:35px;padding:24px 12px 18px;
+  animation:softRise .8s both;
 }
+.intro::before{
+  content:'';display:block;width:74px;height:2px;margin:0 auto 15px;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--warm),transparent);
+  border-radius:9px;
+}
+.intro::after{
+  content:'WINTER EDITION';display:inline-block;margin-top:13px;padding:5px 13px;
+  border:1px solid var(--border);border-radius:30px;color:var(--accent);
+  background:var(--glass);font:600 9px/1.5 Arial,sans-serif;letter-spacing:2px;
+}
+@keyframes softRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
 .intro h2{
   font-size:clamp(23px,4vw,32px);
@@ -317,7 +347,9 @@ button,input{font-family:inherit;color:inherit}
   -webkit-backdrop-filter:blur(25px);
   box-shadow:var(--shadow);
   transition:transform .35s,background .35s,border-color .35s,box-shadow .35s;
+  animation:cardArrive .55s both;
 }
+@keyframes cardArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 .product::before{
   content:'';
@@ -325,7 +357,7 @@ button,input{font-family:inherit;color:inherit}
   width:110px;
   height:110px;
   border-radius:50%;
-  background:rgba(157,181,143,.11);
+  background:rgba(177,207,197,.20);
   top:-65px;
   left:-35px;
   transition:.4s;
@@ -664,6 +696,7 @@ button,input{font-family:inherit;color:inherit}
 </head>
 
 <body>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
 
 <header class="header">
   <div class="brand">
@@ -708,7 +741,7 @@ button,input{font-family:inherit;color:inherit}
 <main class="main">
   <section class="intro">
     <h2>طعم لحظه‌های خوب</h2>
-    <p>منوی کافه استلا را با آرامش مرور کنید</p>
+    <p>هوای سرد، فنجان گرم، حال خوب در کافه استلا</p>
   </section>
 
   <nav class="category-bar" id="categoryBar" aria-label="دسته‌بندی محصولات"></nav>
@@ -821,6 +854,46 @@ const stellaSupabase = window.supabase.createClient(
   CONFIG.SUPABASE_PUBLISHABLE_KEY
 );
 
+/* بارش برف سبک و نرم، بدون وابستگی خارجی */
+(function startWinterSnow(){
+  const canvas=document.getElementById('snowCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d',{alpha:true});
+  if(!ctx)return;
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let width=0,height=0,flakes=[],frame=0,running=true;
+  const count=Math.min(95,Math.max(38,Math.floor(window.innerWidth/9)));
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    canvas.style.width=width+'px';canvas.style.height=height+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    flakes=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,
+      r:Math.random()*2.2+.65,speed:Math.random()*.65+.28,drift:Math.random()*.48-.24,
+      phase:Math.random()*Math.PI*2,alpha:Math.random()*.48+.28}));
+  }
+  function draw(){
+    if(!running)return;
+    ctx.clearRect(0,0,width,height);
+    for(const f of flakes){
+      f.y+=f.speed;f.x+=f.drift+Math.sin(f.phase+=.012)*.18;
+      if(f.y>height+5){f.y=-5;f.x=Math.random()*width}
+      if(f.x>width+5)f.x=-5;if(f.x< -5)f.x=width+5;
+      ctx.beginPath();ctx.fillStyle='rgba(255,255,255,'+f.alpha+')';
+      ctx.shadowColor='rgba(255,255,255,.75)';ctx.shadowBlur=f.r*3;
+      ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+    }
+    ctx.shadowBlur=0;frame=requestAnimationFrame(draw);
+  }
+  resize();if(!reduceMotion)draw();
+  window.addEventListener('resize',resize,{passive:true});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){running=false;cancelAnimationFrame(frame)}
+    else if(!reduceMotion&&!running){running=true;draw()}
+  });
+})();
+
 /* ابزارهای عمومی */
 
 function createElement(tag, className, text) {
@@ -845,7 +918,7 @@ function applyTheme(dark) {
   document.body.classList.toggle('dark', dark);
 
   document.querySelector('meta[name="theme-color"]').content =
-    dark ? '#18221d' : '#edf0e8';
+    dark ? '#172522' : '#eef3f1';
 
   document.getElementById('themeIcon').innerHTML = dark
     ? '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/>'
