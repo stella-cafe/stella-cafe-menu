@@ -556,7 +556,8 @@ body.dark .product{background:rgba(18,31,28,.76)}
   transform:scale(.12) rotate(-8deg);
 }
 /* نمایش مطمئن جشن در مرورگرهای موبایل و Safari */
-.christmas-celebration.active{visibility:visible!important;opacity:1;z-index:10001;animation:celebrationScreen 5s cubic-bezier(.18,.72,.2,1) both}
+.christmas-celebration.active{display:grid!important;visibility:visible!important;opacity:1!important;z-index:2147483000;transform:none!important;animation:none!important}
+.christmas-celebration.active .celebration-message{opacity:1!important;visibility:visible!important;animation:messagePop 5s cubic-bezier(.16,.8,.2,1) both}
 .celebration-glow{position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,#fff0bd55,transparent,#f4a8a055,transparent,#b7dbc655,transparent);filter:blur(18px);animation:celebrationSpin 5s linear both}
 .celebration-message{
   position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;
@@ -1864,18 +1865,18 @@ setupChristmasSeason();
     if(celebrationTimer){window.clearTimeout(celebrationTimer);celebrationTimer=null;}
     makeParticles();
     const typingNode=document.getElementById('christmasTypingText');
-    if(typingTimer)window.clearInterval(typingTimer);
+    if(typingTimer){window.clearInterval(typingTimer);typingTimer=null;}
+    /* متن از همان لحظه کلیک حاضر است؛ تایپ تدریجی فقط جلوه تکمیلی است. */
     if(typingNode){
-      typingNode.textContent='';
+      typingNode.textContent=greeting;
       let letter=0;
       typingTimer=window.setInterval(()=>{
-        typingNode.textContent=greeting.slice(0,++letter);
-        if(letter>=greeting.length){window.clearInterval(typingTimer);typingTimer=null;}
-      },105);
+        letter++;
+        if(letter>=greeting.length){window.clearInterval(typingTimer);typingTimer=null;return;}
+        typingNode.textContent=greeting.slice(0,letter);
+      },70);
     }
     document.body.classList.add('site-exploding');
-    celebration.classList.remove('active');
-    void celebration.offsetWidth;
     celebration.classList.add('active');
     celebration.setAttribute('aria-hidden','false');
     gift.disabled=false;
@@ -1890,6 +1891,10 @@ setupChristmasSeason();
     },5000);
   }
   gift.addEventListener('click',openGift);
+  gift.addEventListener('touchend',function(event){
+    if(event.cancelable)event.preventDefault();
+    openGift();
+  },{passive:false});
 })();
 
 /* شروع برنامه */
