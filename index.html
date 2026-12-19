@@ -506,18 +506,6 @@ body.dark .product{background:rgba(18,31,28,.76)}
 .fireplace-credit{margin:9px 0 0;color:var(--accent);font-size:8px;font-weight:600;letter-spacing:.8px;opacity:.82;text-shadow:0 1px 8px rgba(255,170,75,.16)}
 .christmas-scene{position:relative;display:none;align-items:flex-end;justify-content:center;gap:clamp(5px,2vw,14px);width:min(360px,96vw);margin:18px auto 0;padding-top:12px;}
 .christmas-scene.is-visible{display:flex;animation:giftArrival .8s cubic-bezier(.2,.8,.2,1) both}
-.christmas-gifts{display:flex;align-items:flex-end;gap:5px;padding-bottom:7px;flex:0 0 auto}
-.christmas-gift{position:relative;width:38px;height:34px;border-radius:3px 3px 5px 5px;background:linear-gradient(135deg,#b92e36,#791d28);box-shadow:0 5px 12px rgba(0,0,0,.24),inset 2px 0 4px rgba(255,255,255,.14);}
-.christmas-gift::before{content:"";position:absolute;left:15px;top:0;width:7px;height:100%;background:#d9b36b;box-shadow:0 0 3px rgba(255,220,150,.25)}
-.christmas-gift::after{content:"";position:absolute;left:-2px;top:-6px;width:42px;height:8px;border-radius:3px;background:linear-gradient(#e9c987,#b98a48);}
-.christmas-gift.small{width:30px;height:26px;background:linear-gradient(135deg,#477d65,#244d3b)}
-.christmas-gift.small::before{left:11px;width:6px;background:#d8b46c}
-.christmas-gift.small::after{width:34px}
-.gift-bow{position:absolute;z-index:2;left:12px;top:-13px;width:15px;height:9px;border:3px solid #e8c77d;border-radius:80% 20% 80% 20%;transform:rotate(18deg)}
-.gift-bow::after{content:"";position:absolute;left:5px;top:-3px;width:13px;height:9px;border:3px solid #e8c77d;border-radius:20% 80% 20% 80%;transform:rotate(55deg)}
-.fireplace-center{position:relative;flex:0 1 260px;min-width:0;padding-top:13px}
-.fireplace-top-gift{position:absolute;z-index:8;left:50%;top:-1px;width:34px;height:27px;transform:translateX(-50%);box-shadow:0 3px 8px rgba(0,0,0,.3)}
-.fireplace-top-gift::after{width:38px}
 @keyframes giftArrival{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 .fireplace-mantel{position:absolute;z-index:5;left:-9px;right:-9px;top:7px;height:13px;border-radius:8px;background:linear-gradient(#c49a73,#674936 55%,#3a2920);box-shadow:0 4px 8px rgba(0,0,0,.35)}
 .fireplace-base{position:absolute;bottom:0;left:8px;right:8px;height:10px;border-radius:0 0 12px 12px;background:linear-gradient(#9b765b,#3a2921)}
@@ -842,9 +830,7 @@ body.dark .product{background:rgba(18,31,28,.76)}
   <span>کافه استلا</span>
   <p>با عشق برای شما</p>
   <div class="christmas-scene" id="christmasScene" aria-label="شومینه کریسمسی با کادوها">
-    <div class="christmas-gifts" aria-hidden="true"><div class="christmas-gift"><span class="gift-bow"></span></div><div class="christmas-gift small"><span class="gift-bow"></span></div></div>
     <div class="fireplace-center">
-      <div class="christmas-gift fireplace-top-gift" aria-hidden="true"><span class="gift-bow"></span></div>
       <div class="stella-fireplace" role="img" aria-label="شومینه زمستانی با هیزم و شعله‌های گرم">
     <div class="fireplace-opening">
       <div class="fireplace-glow"></div>
@@ -856,7 +842,6 @@ body.dark .product{background:rgba(18,31,28,.76)}
       <div class="fireplace-mantel"></div><div class="fireplace-base"></div>
       </div>
     </div>
-    <div class="christmas-gifts" aria-hidden="true"><div class="christmas-gift small"><span class="gift-bow"></span></div><div class="christmas-gift"><span class="gift-bow"></span></div></div>
   </div>
   <p class="fireplace-credit" dir="ltr">Designed by hoseinnj</p>
 </footer>
