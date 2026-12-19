@@ -1894,6 +1894,54 @@ setupChristmasSeason();
   },{passive:false});
 })();
 
+/* گرفتن تصویر کامل از منوی قابل مشاهده */
+(function setupMenuScreenshot(){
+  const button=document.getElementById('menuScreenshotBtn');
+  if(!button)return;
+  let loader=null;
+  function loadCaptureLibrary(){
+    if(window.html2canvas)return Promise.resolve(window.html2canvas);
+    if(loader)return loader;
+    loader=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+      script.onload=()=>window.html2canvas?resolve(window.html2canvas):reject(new Error('کتابخانه تصویر بارگذاری نشد'));
+      script.onerror=()=>reject(new Error('اتصال برای ساخت تصویر برقرار نشد'));
+      document.head.appendChild(script);
+    });
+    return loader;
+  }
+  button.addEventListener('click',async()=>{
+    if(button.disabled)return;
+    const label=button.querySelector('span');
+    const original=label.textContent;
+    button.disabled=true;label.textContent='در حال آماده‌سازی تصویر…';
+    try{
+      const capture=await loadCaptureLibrary();
+      const canvas=await capture(document.body,{
+        scale:Math.min(2,window.devicePixelRatio||1),useCORS:true,allowTaint:false,backgroundColor:getComputedStyle(document.body).backgroundColor||'#eef3f1',
+        windowWidth:document.documentElement.clientWidth,windowHeight:document.documentElement.scrollHeight,scrollX:0,scrollY:-window.scrollY,
+        ignoreElements:el=>el.id==='menuScreenshotBtn'||el.id==='snowCanvas'||el.classList?.contains('christmas-celebration')||el.classList?.contains('popup-overlay')
+      });
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(!blob)throw new Error('ساخت فایل تصویر ناموفق بود');
+      const file=new File([blob],'stella-cafe-menu.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:'منوی کافه استلا',text:'منوی دیجیتال کافه استلا'});
+      }else{
+        const url=URL.createObjectURL(blob);
+        const link=document.createElement('a');link.href=url;link.download='stella-cafe-menu.png';document.body.appendChild(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1500);
+      }
+      label.textContent='تصویر آماده شد ✓';
+    }catch(error){
+      console.error('Menu screenshot failed:',error);label.textContent='خطا؛ دوباره تلاش کن';
+    }finally{
+      setTimeout(()=>{label.textContent=original;button.disabled=false;},2200);
+    }
+  });
+})();
+
 /* شروع برنامه */
 
 loadMenu();
